@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b0qrxrwxu207v"]
+
+[ext_resource type="Script" uid="uid://cot4fdjs5kh88" path="res://scripts/objek_bukti.gd" id="1_d1wij"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jonyq"]
+size = Vector2(80, 80)
+
+[node name="ObjekBukti" type="Area2D" unique_id=1055901267]
+script = ExtResource("1_d1wij")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=574098081]
+offset_right = 80.0
+offset_bottom = 80.0
+mouse_filter = 2
+color = Color(0.87633777, 0.80258995, 0.25770023, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=22566858]
+position = Vector2(40, 40)
+shape = SubResource("RectangleShape2D_jonyq")

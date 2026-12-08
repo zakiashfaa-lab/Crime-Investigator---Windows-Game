@@ -1,0 +1,167 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ending.gd" id="1_ending"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/polisi.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/polisi_default.png" id="3_polisi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hadiah"]
+bg_color = Color(0.06, 0.075, 0.09, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.67, 0.3, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+bg_color = Color(0.06, 0.075, 0.09, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.247, 0.663, 0.627, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ending")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.025, 0.035, 0.32)
+
+[node name="PotretPolisi" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -560.0
+offset_right = -12.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3_polisi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Judul" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 24.0
+offset_right = 800.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.95, 0.82, 0.48, 1)
+theme_override_font_sizes/font_size = 30
+text = "PENGHARGAAN KEPOLISIAN"
+
+[node name="BintangAkhir" type="Label" parent="."]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 72.0
+offset_right = 400.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.98, 0.84, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "Kasus terakhir: ★★★"
+
+[node name="PanelHadiah" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 490.0
+offset_top = 112.0
+offset_right = 878.0
+offset_bottom = 438.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hadiah")
+
+[node name="Margin" type="MarginContainer" parent="PanelHadiah"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="PanelHadiah/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="JudulHadiah" type="Label" parent="PanelHadiah/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "HADIAH PENYELIDIKAN"
+horizontal_alignment = 1
+
+[node name="DaftarHadiah" type="HBoxContainer" parent="PanelHadiah/Margin/VBox"]
+custom_minimum_size = Vector2(0, 245)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PanelDialog" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 466.0
+offset_right = 894.0
+offset_bottom = 696.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog")
+
+[node name="Margin" type="MarginContainer" parent="PanelDialog"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="PanelDialog/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NamaPembicara" type="Label" parent="PanelDialog/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.247, 0.663, 0.627, 1)
+theme_override_font_sizes/font_size = 20
+text = "Inspektur Hendra"
+
+[node name="TeksDialog" type="Label" parent="PanelDialog/Margin/VBox"]
+custom_minimum_size = Vector2(0, 95)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.863, 0.784, 1)
+theme_override_font_sizes/font_size = 17
+text = "Kasus terakhir akhirnya tuntas."
+autowrap_mode = 3
+
+[node name="BtnLanjut" type="Button" parent="PanelDialog/Margin/VBox"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Lanjut"

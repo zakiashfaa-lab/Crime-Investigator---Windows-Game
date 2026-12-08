@@ -1,0 +1,293 @@
+{
+  "id": "kasus_3",
+  "judul": "Kasus 3: Ruang Arsip SMA",
+  "ringkasan": "Alya Nirmala, siswi kelas XI, ditemukan meninggal di ruang arsip sekolah. Pemeriksaan awal mengarah pada strangulasi. Tiga orang terakhir yang berkaitan dengannya adalah petugas kebersihan, guru Sejarah, dan Raka Mahendra, pacarnya.",
+  "pembuka": [
+    {
+      "pembicara": "Inspektur Hendra",
+      "kode": "polisi",
+      "teks": "Alya Nirmala ditemukan di ruang arsip SMA sekitar pukul tiga sore. Ada tiga orang yang perlu kita periksa: Pak Surya Hadi, petugas kebersihan; Pak Arman Wicaksono, guru Sejarah; dan Raka Mahendra, siswa sekaligus pacar Alya. Cari barang bukti di TKP, periksa semuanya di Lab Forensik, tanyai para tersangka, lalu tentukan siapa pelakunya."
+    },
+    {
+      "pembicara": "Berkas Korban",
+      "kode": "polisi",
+      "potret": "res://assets/characters/alya_nirmala.png",
+      "teks": "Alya Nirmala adalah siswi kelas XI. Pemeriksaan awal mengarah pada strangulasi. Kita perlu mencocokkan waktu, barang bukti, dan keterangan para saksi."
+    },
+    {
+      "pembicara": "Detektif",
+      "kode": "detektif",
+      "teks": "Saya mulai dari ruang arsip. Setelah semua bukti diperiksa dan alibi mereka dicocokkan, kita akan tahu siapa yang berbohong."
+    }
+  ],
+  "dialog_bukti_tkp": {
+    "tas_sekolah": "Tas Alya tergeletak dekat garis kapur. Beberapa barang di dalamnya tampak telah dipindahkan.",
+    "ponsel": "Ponsel Alya tertinggal di atas meja. Ada pesan yang belum sempat ia balas.",
+    "surat_loker": "Sobekan surat terselip di antara halaman buku arsip yang terbuka. Isinya terdengar seperti ancaman, tetapi kita perlu memastikan siapa yang menulisnya.",
+    "kancing_seragam": "Sebuah kancing seragam tergeletak di dekat garis kapur. Mungkin terlepas saat terjadi pergulatan.",
+    "kartu_akses": "Kartu akses sekolah ini milik petugas kebersihan. Pemiliknya pernah melaporkan kartu tersebut hilang.",
+    "sarung_tangan": "Sepasang sarung tangan karet tertinggal di rak. Jenisnya umum dipakai untuk membersihkan ruangan.",
+    "kapur_biru": "Ada serbuk kapur biru pada perlengkapan di meja. Warnanya tidak sama dengan kapur putih yang biasa dipakai siswa.",
+    "kerokan_kuku": "Sampel kerokan kuku telah diamankan dari pemeriksaan awal. Laboratorium perlu membandingkan profil biologisnya.",
+    "lembar_remedial": "Lembar remedial Sejarah berisi catatan tangan guru. Tulisan dan waktu penyerahannya perlu diperiksa."
+  },
+  "bukti": [
+    {
+      "id": "tas_sekolah",
+      "nama": "Tas Alya",
+      "aksi_lab": "Periksa isi dan catatan di dalam tas",
+      "hasil": "Tas itu milik Alya. Di dalamnya ada buku Sejarah dan salinan tugas remedial yang sama dengan lembar di meja arsip. Tidak ada barang yang menunjukkan Alya meninggalkan sekolah.",
+      "petunjuk_id": "l3_tas_konteks",
+      "petunjuk_teks": "Tas Alya berisi buku Sejarah dan salinan tugas remedial. Ia masih berada di sekolah setelah jam pelajaran.",
+      "catatan": "Isi tas menguatkan bahwa Alya berada di sekolah pada hari kejadian."
+    },
+    {
+      "id": "ponsel",
+      "nama": "Ponsel Alya",
+      "aksi_lab": "Pulihkan pesan terakhir dan periksa waktunya",
+      "hasil": "Pesan pukul 14.41 dari Pak Arman meminta Alya datang ke ruang arsip pukul 15.30 untuk membicarakan tugas remedial. Alya belum sempat membalas. Waktu pesan bertentangan dengan pengakuan Arman bahwa ia tidak menghubungi Alya hari itu.",
+      "petunjuk_id": "l3_panggilan_remedial",
+      "petunjuk_teks": "Pesan pukul 14.41 dari Arman meminta Alya datang ke ruang arsip pukul 15.30, bertentangan dengan pengakuannya.",
+      "catatan": "Pesan Arman menempatkan Alya dan gurunya dalam rencana pertemuan di ruang arsip."
+    },
+    {
+      "id": "surat_loker",
+      "nama": "Sobekan Surat",
+      "aksi_lab": "Cocokkan tulisan tangan dan periksa konteksnya",
+      "hasil": "Tulisan pada sobekan surat cocok dengan tulisan Raka. Isinya merujuk pada pertengkaran mereka pagi itu. Catatan ini menunjukkan konflik, tetapi tidak membuktikan bahwa Raka berada di ruang arsip saat kejadian.",
+      "petunjuk_id": "l3_ancaman_raka",
+      "petunjuk_teks": "Surat bernada ancaman itu ditulis Raka setelah bertengkar dengan Alya; tulisan tersebut belum menempatkannya di ruang arsip.",
+      "catatan": "Tulisan tangan cocok dengan Raka, tetapi surat itu hanya menguatkan adanya konflik sebelumnya."
+    },
+    {
+      "id": "kancing_seragam",
+      "nama": "Kancing Seragam",
+      "aksi_lab": "Cocokkan dengan seragam Alya dan catat posisinya",
+      "hasil": "Kancing itu berasal dari seragam Alya. Bentuk kerusakannya sesuai dengan tarikan kuat, sehingga kemungkinan terlepas saat terjadi pergulatan. Pemeriksaan forensik menyimpulkan penyebab kematian adalah strangulasi dan mencatat adanya upaya kekerasan seksual yang gagal, tanpa rincian. Kancing tidak cukup untuk mengidentifikasi siapa yang terlibat.",
+      "petunjuk_id": "l3_kancing_pergulatan",
+      "petunjuk_teks": "Kancing seragam Alya kemungkinan terlepas saat pergulatan, tetapi tidak mengidentifikasi pelaku.",
+      "catatan": "Kancing menguatkan adanya pergulatan di lokasi."
+    },
+    {
+      "id": "kartu_akses",
+      "nama": "Kartu Akses",
+      "aksi_lab": "Periksa identitas kartu dan kondisi fisiknya",
+      "hasil": "Kartu terdaftar atas nama Surya Hadi dan dilaporkan hilang seminggu sebelumnya. Tidak ada bekas baru yang dapat memastikan siapa yang membawanya ke ruang arsip.",
+      "petunjuk_id": "l3_kartu_surya",
+      "petunjuk_teks": "Kartu yang ditemukan terdaftar atas nama Surya, tetapi ia sudah melaporkannya hilang seminggu sebelum kejadian.",
+      "catatan": "Kartu akses mengarah pada Surya, tetapi laporan kehilangan membuatnya belum cukup untuk menuduh."
+    },
+    {
+      "id": "sarung_tangan",
+      "nama": "Sarung Tangan Karet",
+      "aksi_lab": "Periksa bahan, residu, dan kemungkinan sidik jari",
+      "hasil": "Sarung tangan dibuat dari bahan yang sama dengan perlengkapan kebersihan sekolah. Tidak ditemukan residu atau jejak biologis yang menghubungkannya dengan Alya. Jenis sarung tangan ini dipakai banyak petugas.",
+      "petunjuk_id": "l3_sarung_tangan_umum",
+      "petunjuk_teks": "Sarung tangan itu perlengkapan kebersihan umum dan tidak memiliki jejak yang menghubungkannya dengan kejadian.",
+      "catatan": "Sarung tangan tidak menjadi bukti khusus terhadap Surya."
+    },
+    {
+      "id": "kapur_biru",
+      "nama": "Serbuk Kapur Biru",
+      "aksi_lab": "Bandingkan serbuk dengan kapur di ruang guru",
+      "hasil": "Serbuk biru cocok dengan kapur penanda yang hanya dipakai di ruang guru untuk memeriksa tugas. Warnanya sama dengan serbuk yang menempel pada map koreksi milik Arman.",
+      "petunjuk_id": "l3_kapur_arman",
+      "petunjuk_teks": "Serbuk kapur biru cocok dengan perlengkapan koreksi tugas milik Arman.",
+      "catatan": "Serbuk kapur menghubungkan barang di ruang arsip dengan perlengkapan Arman."
+    },
+    {
+      "id": "kerokan_kuku",
+      "nama": "Sampel Kerokan Kuku",
+      "aksi_lab": "Pisahkan dan bandingkan profil biologis",
+      "hasil": "Ditemukan dua profil biologis. Profil A cocok dengan Raka dan konsisten dengan pertengkaran mereka pada pagi hari. Profil B belum cocok dengan basis data; sampel pembanding langsung dari orang terkait masih diperlukan.",
+      "petunjuk_id": "l3_dna_profil_a",
+      "petunjuk_teks": "Sampel memuat dua profil. Profil A cocok dengan Raka; profil B belum teridentifikasi dan perlu dibandingkan dengan sampel langsung.",
+      "catatan": "Profil Raka dapat dijelaskan oleh pertengkaran pagi hari; profil kedua masih perlu dibandingkan."
+    },
+    {
+      "id": "lembar_remedial",
+      "nama": "Lembar Remedial Sejarah",
+      "aksi_lab": "Cocokkan tulisan tangan dan tinta koreksi",
+      "hasil": "Catatan koreksi pada lembar cocok dengan tulisan tangan Arman. Tinta dan lipatannya menunjukkan lembar itu dibawa ke ruang arsip pada hari kejadian.",
+      "petunjuk_id": "l3_tulisan_remedial",
+      "petunjuk_teks": "Tulisan koreksi pada lembar remedial cocok dengan tulisan tangan Arman dan lembar itu dibawa ke ruang arsip hari itu.",
+      "catatan": "Lembar remedial menghubungkan Arman dengan pertemuan yang direncanakan."
+    }
+  ],
+  "petunjuk_polisi": [
+    {
+      "id": "l3_log_kunci",
+      "judul": "Periksa buku peminjaman kunci arsip",
+      "syarat": "l3_tulisan_remedial",
+      "teks_terkunci": "Hendra: \"Kita perlu memastikan dulu siapa yang berkepentingan dengan lembar remedial itu.\"",
+      "hasil": "Buku peminjaman mencatat Arman mengambil kunci ruang arsip pukul 14.50 dan mengembalikannya pukul 15.42. Ia sebelumnya mengatakan meninggalkan sekolah pukul 15.05."
+    },
+    {
+      "id": "l3_cctv_arman",
+      "judul": "Periksa CCTV gerbang samping",
+      "syarat": "l3_panggilan_remedial",
+      "teks_terkunci": "Hendra: \"Pulihkan dulu pesan di ponsel Alya. Kita perlu tahu siapa yang mengatur pertemuan.\"",
+      "hasil": "CCTV gerbang samping merekam Arman keluar dari sekolah pukul 15.38, bukan pukul 15.05 seperti pengakuannya. Rekaman itu menempatkannya di sekolah pada rentang waktu kejadian."
+    },
+    {
+      "id": "l3_alibi_surya",
+      "judul": "Cocokkan jadwal kebersihan dan kamera koridor",
+      "syarat": "l3_kartu_surya",
+      "teks_terkunci": "Hendra: \"Periksa dulu kartu yang ditemukan. Kita perlu tahu apakah kartu itu benar-benar dipakai pada hari kejadian.\"",
+      "hasil": "Jadwal dan kamera koridor menunjukkan Surya bertugas di lantai satu Gedung B selama rentang kejadian. Ia tidak masuk ke ruang arsip. Catatan kartu juga tidak menunjukkan akses baru pada hari itu."
+    }
+  ],
+  "tersangka": [
+    {
+      "id": "surya",
+      "nama": "Surya Hadi",
+      "peran": "Petugas kebersihan sekolah",
+      "potret": "res://assets/characters/surya_hadi.png",
+      "salam": "Saya Surya, petugas kebersihan di sini. Hari itu saya bekerja seperti biasa. Saya tidak masuk ke ruang arsip.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Ceritakan kegiatan Bapak sore itu",
+          "syarat": "",
+          "respon": "Saya mulai bersih-bersih setelah jam pelajaran. Sore itu saya bertugas di lantai satu Gedung B, dekat ruang guru.",
+          "buka_petunjuk": "w_l3_surya_alibi",
+          "petunjuk_teks": "Surya mengatakan ia bertugas di lantai satu Gedung B selama sore kejadian."
+        },
+        {
+          "id": "kartu_hilang",
+          "label": "Kartu akses Bapak ditemukan di ruang arsip",
+          "syarat": "l3_kartu_surya",
+          "syarat_bukti": "kartu_akses",
+          "teks_terkunci": "Tunggu hasil pemeriksaan kartu akses dari Lab Forensik.",
+          "respon": "Saya memang kehilangan kartu itu minggu lalu dan langsung melaporkannya. Saya tidak pernah meminjamkan kartu tersebut kepada siapa pun.",
+          "buka_petunjuk": "w_l3_surya_kartu",
+          "petunjuk_teks": "Surya mengatakan kartu aksesnya hilang seminggu sebelum kejadian dan sudah dilaporkan."
+        },
+        {
+          "id": "sarung_tangan",
+          "label": "Sarung tangan karet ditemukan di rak arsip",
+          "syarat": "l3_sarung_tangan_umum",
+          "syarat_bukti": "sarung_tangan",
+          "teks_terkunci": "Periksa sarung tangan itu di Lab Forensik terlebih dahulu.",
+          "respon": "Sarung tangan seperti itu dipakai semua petugas kebersihan. Saya tidak tahu siapa yang menaruhnya di sana, tapi tidak aneh kalau ada perlengkapan yang tertinggal.",
+          "buka_petunjuk": "w_l3_surya_sarung_tangan",
+          "petunjuk_teks": "Sarung tangan merupakan perlengkapan umum dan tidak menghubungkan Surya dengan kejadian."
+        }
+      ]
+    },
+    {
+      "id": "raka",
+      "nama": "Raka Mahendra",
+      "peran": "Siswa dan pacar Alya",
+      "potret": "res://assets/characters/raka_mahendra.png",
+      "salam": "Saya dan Alya memang bertengkar pagi itu, tapi saya tidak menyakitinya. Setelah sekolah, saya menunggu di koridor.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Di mana kamu sekitar pukul setengah empat?",
+          "syarat": "",
+          "respon": "Saya ada di koridor dekat aula sekitar pukul 15.25. Saya sempat bicara dengan beberapa teman sebelum pulang.",
+          "buka_petunjuk": "w_l3_raka_alibi",
+          "petunjuk_teks": "Raka mengaku berada di koridor dekat aula sekitar pukul 15.25."
+        },
+        {
+          "id": "surat",
+          "label": "Kamu menulis surat bernada ancaman ini?",
+          "syarat": "l3_ancaman_raka",
+          "syarat_bukti": "surat_loker",
+          "teks_terkunci": "Tunggu hasil pemeriksaan tulisan tangan dari Lab Forensik.",
+          "respon": "Iya, saya menulisnya setelah kami bertengkar. Saya kesal dan menulis sesuatu yang seharusnya tidak saya tulis. Tapi itu terjadi pagi hari, bukan di ruang arsip.",
+          "buka_petunjuk": "w_l3_raka_surat",
+          "petunjuk_teks": "Raka mengakui menulis surat setelah pertengkaran pagi itu; surat tersebut tidak menempatkannya di ruang arsip."
+        },
+        {
+          "id": "profil_dna",
+          "label": "Profil biologis di bawah kuku Alya cocok denganmu",
+          "syarat": "l3_dna_profil_a",
+          "syarat_bukti": "kerokan_kuku",
+          "teks_terkunci": "Tunggu hasil analisis sampel dari Lab Forensik.",
+          "respon": "Kami sempat bertengkar pagi-pagi, lalu saling dorong saat saya mencoba menenangkannya. Itu sebabnya mungkin ada jejak saya. Setelah itu saya tidak bertemu Alya lagi.",
+          "buka_petunjuk": "w_l3_raka_dna",
+          "petunjuk_teks": "Raka mengakui sempat bertengkar dan bersentuhan dengan Alya pada pagi hari, sesuai waktu profilnya."
+        }
+      ]
+    },
+    {
+      "id": "arman",
+      "nama": "Arman Wicaksono",
+      "peran": "Guru Sejarah",
+      "potret": "res://assets/characters/arman_wicaksono.png",
+      "salam": "Saya mengajar Sejarah. Saya sudah meninggalkan sekolah sebelum pukul setengah empat dan tidak bertemu Alya di ruang arsip hari itu.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Kapan Bapak meninggalkan sekolah?",
+          "syarat": "",
+          "respon": "Saya pulang sekitar pukul 15.05. Saya tidak kembali lagi setelah itu.",
+          "buka_petunjuk": "w_l3_arman_alibi",
+          "petunjuk_teks": "Arman mengatakan pulang pukul 15.05 dan menyangkal kembali ke sekolah."
+        },
+        {
+          "id": "pesan",
+          "label": "Bapak mengirim pesan agar Alya datang ke arsip?",
+          "syarat": "l3_panggilan_remedial",
+          "syarat_bukti": "ponsel",
+          "teks_terkunci": "Periksa pesan di ponsel Alya melalui Lab Forensik terlebih dahulu.",
+          "respon": "Saya memang memintanya datang untuk membahas tugas remedial. Saya tidak menganggapnya penting saat menjawab tadi. Kami bertemu sebentar di ruang arsip.",
+          "buka_petunjuk": "w_l3_arman_pesan",
+          "petunjuk_teks": "Arman mengakui mengatur pertemuan dengan Alya di ruang arsip setelah awalnya menyangkal."
+        },
+        {
+          "id": "kapur",
+          "label": "Serbuk kapur biru ini cocok dengan perlengkapan Bapak",
+          "syarat": "l3_kapur_arman",
+          "syarat_bukti": "kapur_biru",
+          "teks_terkunci": "Tunggu hasil pemeriksaan serbuk kapur dari Lab Forensik.",
+          "respon": "Kapur biru itu memang saya pakai untuk menandai tugas. Saya sempat membawa map koreksi ke ruang arsip, tapi saya tidak menyentuh Alya.",
+          "buka_petunjuk": "w_l3_arman_kapur",
+          "petunjuk_teks": "Arman mengakui membawa map koreksi ke ruang arsip."
+        },
+        {
+          "id": "lembar",
+          "label": "Tulisan koreksi di lembar ini cocok dengan tulisan Bapak",
+          "syarat": "l3_tulisan_remedial",
+          "syarat_bukti": "lembar_remedial",
+          "teks_terkunci": "Tunggu hasil pemeriksaan lembar remedial dari Lab Forensik.",
+          "respon": "Itu tulisan saya. Saya memberikan lembar tersebut kepada Alya untuk diperiksa. Saya tidak mengira lembar itu akan ditemukan di ruang arsip.",
+          "buka_petunjuk": "w_l3_arman_lembar",
+          "petunjuk_teks": "Arman mengakui lembar remedial itu miliknya dan memberikannya kepada Alya."
+        },
+        {
+          "id": "sampel_dna",
+          "label": "Bersedia memberikan sampel pembanding?",
+          "syarat": "l3_dna_profil_a",
+          "syarat_bukti": "kerokan_kuku",
+          "teks_terkunci": "Tunggu analisis awal sampel dari Lab Forensik.",
+          "respon": "Saya tidak ingin dituduh hanya karena mengajar Alya, tapi baiklah. Hasilnya cocok dengan profil kedua pada sampel itu. Saya memang berada di ruang arsip saat kejadian.",
+          "buka_petunjuk": "l3_dna_arman",
+          "petunjuk_teks": "Sampel pembanding Arman cocok dengan profil kedua pada kerokan kuku Alya."
+        }
+      ]
+    }
+  ],
+  "penjara": {
+    "pelaku": "arman",
+    "minimal_petunjuk": 6,
+    "petunjuk_penentu": [
+      "l3_panggilan_remedial",
+      "l3_kapur_arman",
+      "l3_dna_arman",
+      "l3_tulisan_remedial",
+      "l3_log_kunci",
+      "l3_cctv_arman"
+    ],
+    "pesan_kurang_bukti": "Bukti penentu belum lengkap. Cocokkan pesan Alya, hasil Lab, buku kunci, dan rekaman gerbang sebelum mengambil keputusan.",
+    "pesan_salah_tuduh": "Tuduhan terhadap %s belum sesuai dengan bukti. Periksa kembali waktu kejadian dan hasil interogasi.",
+    "pengakuan": [
+      "Arman terdiam saat pesan, catatan peminjaman kunci, dan rekaman gerbang disusun di hadapannya.",
+      "\"Saya memang meminta Alya datang ke ruang arsip. Saya takut ia akan melaporkan perbuatan saya, lalu kami bertengkar.\"",
+      "\"Saya mencekiknya hingga ia tidak bergerak. Saya panik, mencoba menghapus jejak, lalu pergi dan berbohong soal waktu kepulangan.\"",
+      "Arman mengakui perbuatannya. Polisi mengamankannya dan kasus Alya resmi terpecahkan."
+    ]
+  }
+}

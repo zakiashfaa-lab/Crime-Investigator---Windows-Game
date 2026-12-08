@@ -1,0 +1,25 @@
+CREDITS ASET - CRIME INVESTIGATOR
+Satu baris per aset. Catat sumber dan lisensi setiap kali menambah aset.
+
+FILE                                   | SUMBER / TOOL | TANGGAL    | LISENSI / CATATAN
+assets/backgrounds/tkp_dapur.png       | Canva AI      | 2026-12-03 | Dibuat AI. Cek aturan penggunaan komersial Canva sebelum rilis.
+assets/backgrounds/hub.png             | Ditambahkan user | 2026-12-03 | Latar Lobi Markas. Pastikan sumber & lisensi sebelum rilis.
+assets/backgrounds/forensik.png        | Ditambahkan user | 2026-12-03 | Latar Lab Forensik. Pastikan sumber & lisensi sebelum rilis.
+assets/backgrounds/polisi.png          | Ditambahkan user | 2026-12-03 | Latar Kantor Polisi. Pastikan sumber & lisensi sebelum rilis.
+assets/backgrounds/wawancara.png       | Ditambahkan user | 2026-12-03 | Latar Ruang Wawancara. Pastikan sumber & lisensi sebelum rilis.
+assets/backgrounds/penjara.png         | Ditambahkan user | 2026-12-03 | Latar Ruang Penjara. Pastikan sumber & lisensi sebelum rilis.
+assets/characters/detektif_default.png | Canva AI + web background remover | 2026-12-03 | Dibuat AI, latar dihapus dengan tool web. Cek aturan komersial.
+assets/characters/polisi_default.png   | Canva AI + web background remover | 2026-12-03 | Dibuat AI, latar dihapus dengan tool web. Cek aturan komersial.
+assets/characters/forensik_default.png | Canva AI + web background remover | 2026-12-03 | Dibuat AI, latar dihapus dengan tool web. Cek aturan komersial.
+assets/characters/budi_default.png     | Canva AI + web background remover | 2026-12-03 | Dibuat AI, latar dihapus dengan tool web. Cek aturan komersial.
+assets/characters/dimas.png            | Ditambahkan user | 2026-12-05 | Potret tersangka Dimas. Pastikan sumber & lisensi sebelum rilis.
+assets/characters/lestari.png          | Ditambahkan user | 2026-12-05 | Potret tersangka Lestari. Pastikan sumber & lisensi sebelum rilis.
+assets/backgrounds/main_screen.png     | Canva AI      | 2026-12-05 | Latar Title Screen. Cek aturan penggunaan komersial Canva sebelum rilis.
+assets/backgrounds/apartemen.png       | Ditambahkan user | 2026-12-05 | Latar TKP Apartemen Level 2. Pastikan sumber & lisensi sebelum rilis.
+assets/ui/cards/apartemen_tkp.png      | Berasal dari aset apartemen | 2026-12-05 | Thumbnail kartu Level 2.
+assets/audio/music/lobby_dr_sinister.ogg | Kevin MacLeod (incompetech.com) | 2026-12-05 | "The Island of Dr. Sinister" oleh Kevin MacLeod (incompetech.com). Lisensi CC BY 4.0 (creativecommons.org/licenses/by/4.0/).
+assets/audio/music/tension_noir.mp3    | universfield (Pixabay) | 2026-12-05 | "Noir Detective Tension" oleh universfield, Pixabay. Lisensi Pixabay.
+
+KREDIT WAJIB / MUSIK:
+"The Island of Dr. Sinister" oleh Kevin MacLeod (incompetech.com). Lisensi CC BY 4.0 (creativecommons.org/licenses/by/4.0/).
+"Noir Detective Tension" oleh universfield, Pixabay. Lisensi Pixabay.

@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.117647, 0.137255, 0.156863, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.247059, 0.662745, 0.627451, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -185.0
+offset_right = 180.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Judul" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 32
+text = "MENU JEDA"
+horizontal_alignment = 1
+
+[node name="BtnResume" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Resume"
+
+[node name="BtnRestart" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Restart"
+
+[node name="BtnLobi" type="Button" parent="Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Exit ke Lobi"
+
+[node name="KotakVolume" type="VBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BarisVolume" type="HBoxContainer" parent="Panel/Margin/VBox/KotakVolume"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LabelVol" type="Label" parent="Panel/Margin/VBox/KotakVolume/BarisVolume"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sound Volume"
+
+[node name="LabelPersen" type="Label" parent="Panel/Margin/VBox/KotakVolume/BarisVolume"]
+layout_mode = 2
+text = "100%"
+
+[node name="BtnMute" type="Button" parent="Panel/Margin/VBox/KotakVolume/BarisVolume"]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+text = "Suara: Nyala"
+
+[node name="SliderVolume" type="HSlider" parent="Panel/Margin/VBox/KotakVolume"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0

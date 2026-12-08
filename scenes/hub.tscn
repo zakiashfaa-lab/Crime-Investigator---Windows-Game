@@ -1,0 +1,336 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hub.gd" id="1_hub"]
+[ext_resource type="Texture2D" uid="uid://be0lsoaqo8ijx" path="res://assets/backgrounds/hub.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://b8lp66sedo8ji" path="res://assets/characters/detektif_default.png" id="3_detektif"]
+[ext_resource type="Texture2D" uid="uid://d36vx60ln8dcn" path="res://assets/characters/polisi_default.png" id="4_polisi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.117647, 0.137255, 0.156863, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.247059, 0.662745, 0.627451, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pintu_normal"]
+bg_color = Color(0.117647, 0.137255, 0.156863, 0.08)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.247059, 0.662745, 0.627451, 0.35)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pintu_hover"]
+bg_color = Color(0.247059, 0.662745, 0.627451, 0.22)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.247059, 0.662745, 0.627451, 1)
+
+[node name="Hub" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hub")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="Pintu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PintuTKP" type="Button" parent="Pintu"]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 25.0
+offset_right = 235.0
+offset_bottom = 565.0
+tooltip_text = "Masuk ke TKP Dapur (Level 1)"
+theme_override_styles/normal = SubResource("StyleBoxFlat_pintu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pintu_hover")
+text = "TKP
+Dapur"
+
+[node name="PintuForensik" type="Button" parent="Pintu"]
+layout_mode = 0
+offset_left = 418.0
+offset_top = 162.0
+offset_right = 474.0
+offset_bottom = 434.0
+tooltip_text = "Masuk ke Lab Forensik"
+theme_override_styles/normal = SubResource("StyleBoxFlat_pintu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_font_sizes/font_size = 11
+text = "Lab"
+
+[node name="PintuPolisi" type="Button" parent="Pintu"]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 238.0
+offset_right = 552.0
+offset_bottom = 392.0
+tooltip_text = "Masuk ke Kantor Polisi"
+theme_override_styles/normal = SubResource("StyleBoxFlat_pintu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_font_sizes/font_size = 10
+text = "Pol"
+
+[node name="PintuWawancara" type="Button" parent="Pintu"]
+layout_mode = 0
+offset_left = 840.0
+offset_top = 212.0
+offset_right = 878.0
+offset_bottom = 420.0
+tooltip_text = "Masuk ke Ruang Interogasi"
+theme_override_styles/normal = SubResource("StyleBoxFlat_pintu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_font_sizes/font_size = 10
+text = "Waw"
+
+[node name="PintuPenjara" type="Button" parent="Pintu"]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 95.0
+offset_right = 1032.0
+offset_bottom = 495.0
+tooltip_text = "Masuk ke Ruang Penjara"
+theme_override_styles/normal = SubResource("StyleBoxFlat_pintu_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pintu_hover")
+theme_override_font_sizes/font_size = 13
+text = "Penjara"
+
+[node name="PotretDetektif" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -215.0
+offset_top = -360.0
+offset_right = -15.0
+offset_bottom = -60.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3_detektif")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="HeaderPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="HeaderPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Kiri" type="VBoxContainer" parent="HeaderPanel/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Judul" type="Label" parent="HeaderPanel/Margin/HBox/Kiri"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 22
+text = "CRIME INVESTIGATOR — LOBI MARKAS"
+
+[node name="LabelBintang" type="Label" parent="HeaderPanel/Margin/HBox/Kiri"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.247059, 0.662745, 0.627451, 1)
+theme_override_font_sizes/font_size = 16
+text = "Skor Level 1: ☆☆☆ (0/3)"
+
+[node name="Kanan" type="HBoxContainer" parent="HeaderPanel/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="BtnMenuUtama" type="Button" parent="HeaderPanel/Margin/HBox/Kanan"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Menu Utama"
+
+[node name="BtnSuara" type="Button" parent="HeaderPanel/Margin/HBox/Kanan"]
+custom_minimum_size = Vector2(115, 0)
+layout_mode = 2
+text = "Suara: 100%"
+
+[node name="BtnResetKasus" type="Button" parent="HeaderPanel/Margin/HBox/Kanan"]
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+tooltip_text = "Mulai ulang penyelidikan Kasus 1 dari awal"
+text = "Kasus Baru"
+
+[node name="BarLokasi" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -66.0
+offset_right = -16.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="BarLokasi"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="HBox" type="HBoxContainer" parent="BarLokasi/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnTKP" type="Button" parent="BarLokasi/Margin/HBox"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+text = "1. TKP Dapur (Main)"
+
+[node name="BtnForensik" type="Button" parent="BarLokasi/Margin/HBox"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "2. Lab Forensik"
+
+[node name="BtnPolisi" type="Button" parent="BarLokasi/Margin/HBox"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "3. Kantor Polisi"
+
+[node name="BtnWawancara" type="Button" parent="BarLokasi/Margin/HBox"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "4. Ruang Interogasi"
+
+[node name="BtnPenjara" type="Button" parent="BarLokasi/Margin/HBox"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+text = "5. Penjara"
+
+[node name="DialogPembuka" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="DialogPembuka"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="PotretPembicara" type="TextureRect" parent="DialogPembuka"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -540.0
+offset_right = -20.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_polisi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KotakDialog" type="PanelContainer" parent="DialogPembuka"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -220.0
+offset_right = -390.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="DialogPembuka/KotakDialog"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="DialogPembuka/KotakDialog/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NamaPembicara" type="Label" parent="DialogPembuka/KotakDialog/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.247059, 0.662745, 0.627451, 1)
+theme_override_font_sizes/font_size = 22
+text = "Inspektur Hendra"
+
+[node name="TeksDialog" type="Label" parent="DialogPembuka/KotakDialog/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="BtnLanjut" type="Button" parent="DialogPembuka/KotakDialog/Margin/VBox"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Lanjut"

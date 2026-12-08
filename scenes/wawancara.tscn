@@ -1,0 +1,201 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wawancara.gd" id="1_wawancara"]
+[ext_resource type="Texture2D" uid="uid://bici2c4qlvgm" path="res://assets/backgrounds/wawancara.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://b8lp66sedo8ji" path="res://assets/characters/detektif_default.png" id="3_detektif"]
+[ext_resource type="Texture2D" uid="uid://b04xpw03piykv" path="res://assets/characters/budi_default.png" id="4_budi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.117647, 0.137255, 0.156863, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.247059, 0.662745, 0.627451, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Interogasi" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wawancara")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="Detektif" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -500.0
+offset_right = 340.0
+offset_bottom = 0.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3_detektif")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tersangka" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -520.0
+offset_right = -10.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_budi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BadgeTersangka" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -340.0
+offset_right = -40.0
+offset_bottom = -210.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="BadgeTersangka"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="LabelBadge" type="Label" parent="BadgeTersangka/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BarTersangka" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 20.0
+offset_right = 920.0
+offset_bottom = 62.0
+theme_override_constants/separation = 12
+
+[node name="PanelAksi" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 350.0
+offset_top = 80.0
+offset_right = 910.0
+offset_bottom = 450.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="PanelAksi"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="PanelAksi/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="JudulAksi" type="Label" parent="PanelAksi/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.247059, 0.662745, 0.627451, 1)
+theme_override_font_sizes/font_size = 18
+text = "Topik Interogasi"
+
+[node name="Scroll" type="ScrollContainer" parent="PanelAksi/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DaftarTopik" type="VBoxContainer" parent="PanelAksi/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PanelInfo" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 350.0
+offset_top = -250.0
+offset_right = -370.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="PanelInfo"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="PanelInfo/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Judul" type="Label" parent="PanelInfo/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.247059, 0.662745, 0.627451, 1)
+theme_override_font_sizes/font_size = 20
+text = "Ruang Interogasi"
+
+[node name="Keterangan" type="Label" parent="PanelInfo/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="SpacerDialog" type="Control" parent="PanelInfo/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BtnLanjut" type="Button" parent="PanelInfo/Margin/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+visible = false
+text = "Lanjut"
+
+[node name="BtnKembali" type="Button" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 190.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 16
+text = "← Kembali ke Lobi"

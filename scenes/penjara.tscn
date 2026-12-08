@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/penjara.gd" id="1_penjara"]
+[ext_resource type="Texture2D" uid="uid://c64ibfwfjojf6" path="res://assets/backgrounds/penjara.png" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.117647, 0.137255, 0.156863, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.760784, 0.27451, 0.498039, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Penjara" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_penjara")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="PanelDakwaan" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 80.0
+offset_right = -24.0
+offset_bottom = 440.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="PanelDakwaan"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="PanelDakwaan/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="JudulDakwaan" type="Label" parent="PanelDakwaan/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.760784, 0.27451, 0.498039, 1)
+theme_override_font_sizes/font_size = 22
+text = "Tuduhan Akhir — Tentukan Pelaku Kasus Dapur SPPG"
+
+[node name="LabelStatus" type="Label" parent="PanelDakwaan/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.247059, 0.662745, 0.627451, 1)
+theme_override_font_sizes/font_size = 16
+text = "Petunjuk Penentu Terbuka: 0 / 6"
+
+[node name="ScrollCatatan" type="ScrollContainer" parent="PanelDakwaan/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_horizontal = 3
+
+[node name="DaftarPetunjuk" type="Label" parent="PanelDakwaan/Margin/VBox/ScrollCatatan"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="KotakTuduh" type="HBoxContainer" parent="PanelDakwaan/Margin/VBox"]
+custom_minimum_size = Vector2(0, 136)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PanelInfo" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -230.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="PanelInfo"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="PanelInfo/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Judul" type="Label" parent="PanelInfo/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.760784, 0.27451, 0.498039, 1)
+theme_override_font_sizes/font_size = 22
+text = "Ruang Tahanan"
+
+[node name="Keterangan" type="Label" parent="PanelInfo/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pilih salah satu tersangka di atas setelah kamu yakin memiliki minimal 3 petunjuk penentu."
+autowrap_mode = 3
+
+[node name="BtnLanjutPengakuan" type="Button" parent="PanelInfo/Margin/VBox"]
+visible = false
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Lanjut"
+
+[node name="BtnKembali" type="Button" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 190.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 16
+text = "← Kembali ke Lobi"

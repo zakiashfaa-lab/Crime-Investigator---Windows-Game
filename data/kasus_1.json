@@ -1,0 +1,240 @@
+{
+  "id": "kasus_1",
+  "judul": "Kasus 1: Dapur SPPG",
+  "ringkasan": "Rina Marlina (29), penguji rasa dan mutu makanan di dapur SPPG, ditemukan tewas di lantai dapur pukul 05.40 dengan satu luka tusuk di perut.",
+  "pembuka": [
+    {
+      "pembicara": "Inspektur Hendra",
+      "kode": "polisi",
+      "teks": "Korban bernama Rina Marlina, penguji mutu di dapur ini. Ditemukan pagi tadi. Periksa semua yang ada, jangan ada yang bergeser."
+    },
+    {
+      "pembicara": "Detektif",
+      "kode": "detektif",
+      "teks": "Mengerti. Mulai dari dapur."
+    }
+  ],
+  "dialog_bukti_tkp": {
+    "mayat": "Satu luka tusuk di perut. Dia berhadapan dengan pelakunya.",
+    "pisau": "Gagangnya bersih. Ada yang menyekanya.",
+    "sarung_tangan": "Sarung tangan lateks, tergeletak dekat pintu.",
+    "sidik_jari": "Gelas dengan sisa teh. Ada dua orang yang minum di sini.",
+    "kartu": "Kartu tamu. Atas nama Dimas."
+  },
+  "bukti": [
+    {
+      "id": "mayat",
+      "nama": "Korban",
+      "aksi_lab": "Autopsi",
+      "hasil": "Satu luka tusuk dari depan, tanpa luka perlawanan. Perkiraan waktu kematian 21.30–22.30.",
+      "petunjuk_id": "k_korban_kenal",
+      "petunjuk_teks": "Korban mengenal pelakunya."
+    },
+    {
+      "id": "pisau",
+      "nama": "Pisau",
+      "aksi_lab": "Periksa sidik jari",
+      "hasil": "Gagang dilap. Di pangkal bilah ada sidik jari parsial milik Budi (wajar, ia memakai pisau itu) dan satu sidik parsial milik Lestari. Lestari tidak bekerja di area masak.",
+      "petunjuk_id": "k_pisau_lestari",
+      "petunjuk_teks": "Sidik jari Lestari di pisau."
+    },
+    {
+      "id": "sarung_tangan",
+      "nama": "Sarung tangan",
+      "aksi_lab": "Periksa sidik jari",
+      "hasil": "Lateks milik Budi (sidik jari di bagian dalam). Serat lateksnya ditemukan di gagang pisau, jadi dipakai untuk menyeka gagang. Tidak ada bercak darah.",
+      "petunjuk_id": "k_sarung_dijebak",
+      "petunjuk_teks": "Sarung tangan Budi dipakai orang lain."
+    },
+    {
+      "id": "sidik_jari",
+      "nama": "Gelas",
+      "aksi_lab": "Periksa sidik jari",
+      "hasil": "Dua sidik jari: Rina dan Lestari. Sisa teh manis di dasar gelas.",
+      "petunjuk_id": "k_gelas_lestari",
+      "petunjuk_teks": "Lestari berada di dapur malam itu, minum bersama Rina."
+    },
+    {
+      "id": "kartu",
+      "nama": "Kartu karyawan",
+      "aksi_lab": "Periksa kartu",
+      "hasil": "Kartu tamu atas nama Dimas, masuk 19.05, keluar 19.30 menurut buku tamu.",
+      "petunjuk_id": "k_kartu_dimas_pergi",
+      "petunjuk_teks": "Dimas sudah pergi jauh sebelum kematian."
+    }
+  ],
+  "petunjuk_polisi": [
+    {
+      "id": "p_log_gerbang",
+      "judul": "Cek Log Gerbang",
+      "syarat": "k_gelas_lestari",
+      "teks_terkunci": "Hendra: \"Kita belum punya alasan kuat memeriksa log akses malam. Periksa dulu gelas di Lab Forensik.\"",
+      "hasil": "Log gerbang menunjukkan Budi keluar 20.04, Dimas keluar 19.31, dan kartu akses Lestari keluar 22.52. Ini bertentangan dengan pengakuan Lestari pulang 17.00."
+    },
+    {
+      "id": "p_motif_selisih",
+      "judul": "Cek Catatan Ponsel Rina",
+      "syarat": "k_pisau_lestari",
+      "teks_terkunci": "Hendra: \"Ponsel Rina sedang disortir. Kalau ada temuan tajam soal siapa yang pegang pisau di Lab, baru kita dalami motifnya.\"",
+      "hasil": "Draf catatan di ponsel Rina: selisih 1.200 porsi dilaporkan vs hanya 900 porsi bahan dibeli. Rina berencana melapor ke pengawas hari Senin."
+    }
+  ],
+  "tersangka": [
+    {
+      "id": "budi",
+      "nama": "Budi",
+      "peran": "Juru masak kepala",
+      "potret": "res://assets/characters/budi_default.png",
+      "salam": "Saya sudah cerita ke polisi. Saya benar-benar tidak tahu apa-apa soal Rina.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Kamu ada di mana malam Rina meninggal?",
+          "syarat": "",
+          "respon": "Saya pulang tepat pukul delapan. Setelah itu saya langsung ke rumah. Istri saya bisa memastikan.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "peringatan",
+          "label": "Apa yang terjadi soal surat peringatan itu?",
+          "syarat": "",
+          "respon": "Saya memang kesal karena ditegur soal minyak goreng, tapi saya tidak akan membunuh orang hanya karena itu.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "sarung_tangan",
+          "label": "Kenapa sarung tanganmu ditemukan dekat pintu?",
+          "syarat": "k_sarung_dijebak",
+          "syarat_bukti": "sarung_tangan",
+          "teks_terkunci": "(Perlu hasil pemeriksaan sarung tangan dari Lab Forensik terlebih dahulu.)",
+          "respon": "Saya membuang sarung tangan itu sekitar pukul delapan ke tempat sampah di luar dapur. Kalau sekarang ada di dekat pintu, berarti ada yang memindahkannya.",
+          "buka_petunjuk": "w_budi_buang_sarung",
+          "petunjuk_teks": "Budi membuang sarung tangan 20.00 di tempat sampah luar dapur."
+        }
+      ]
+    },
+    {
+      "id": "lestari",
+      "nama": "Lestari",
+      "peran": "Ahli gizi dan admin",
+      "potret": "res://assets/characters/lestari.png",
+      "salam": "Selamat siang. Saya siap menjawab pertanyaan Anda.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Kapan terakhir kamu melihat Rina?",
+          "syarat": "",
+          "respon": "Saya pulang pukul lima sore. Setelah itu saya tidak kembali ke dapur.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "hubungan",
+          "label": "Bagaimana hubunganmu dengan Rina?",
+          "syarat": "",
+          "respon": "Kami rekan kerja. Rina memeriksa mutu masakan, sementara saya mengurus data gizi.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "laporan_gizi",
+          "label": "Ada masalah dengan laporan gizi?",
+          "syarat": "",
+          "respon": "Semua catatan pembelian bahan dan jumlah porsi sudah sesuai dengan laporan harian.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "gelas",
+          "label": "Kamu sempat minum teh dengan Rina malam itu?",
+          "syarat": "k_gelas_lestari",
+          "syarat_bukti": "sidik_jari",
+          "teks_terkunci": "(Perlu hasil pemeriksaan gelas dari Lab Forensik terlebih dahulu.)",
+          "respon": "Sebenarnya saya kembali sekitar pukul sembilan untuk mengambil berkas. Kami sempat minum teh, lalu saya pulang pukul setengah sepuluh. Rina masih hidup saat itu.",
+          "buka_petunjuk": "l_ngaku_kembali",
+          "petunjuk_teks": "Lestari mengaku kembali ke dapur sekitar 21.00 dan minum teh dengan Rina."
+        },
+        {
+          "id": "log_gerbang",
+          "label": "Catatan gerbang menunjukkan kamu pulang lebih malam. Kenapa?",
+          "syarat": "p_log_gerbang",
+          "teks_terkunci": "(Perlu data log gerbang dari Inspektur Hendra di Kantor Polisi.)",
+          "efek": "terdesak",
+          "respon": "Mungkin saya keliru mengingat waktunya. Saya tidak melihat jam saat keluar gerbang.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "pisau",
+          "label": "Kenapa sidik jarimu ada di pisau?",
+          "syarat": "k_pisau_lestari",
+          "syarat_bukti": "pisau",
+          "teks_terkunci": "(Perlu hasil pemeriksaan pisau dari Lab Forensik terlebih dahulu.)",
+          "efek": "curiga",
+          "respon": "Saya... pernah memakai pisau itu untuk memotong kue ulang tahun, sore sebelumnya.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        }
+      ]
+    },
+    {
+      "id": "dimas",
+      "nama": "Dimas",
+      "peran": "Sopir pemasok bahan",
+      "potret": "res://assets/characters/dimas.png",
+      "salam": "Maaf, saya cuma sopir pengantar sayur. Saya tidak tahu banyak soal Rina. Saya harap ini tidak lama.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Kapan kamu meninggalkan dapur malam itu?",
+          "syarat": "",
+          "respon": "Saya mengantar bahan sekitar pukul tujuh, lalu pulang setengah delapan.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "sayur",
+          "label": "Apa yang terjadi dengan kiriman sayurmu?",
+          "syarat": "",
+          "respon": "Memang kiriman saya pernah ditolak karena layu dan upah saya dipotong. Saya kesal, tapi saya tidak akan sampai menyakiti siapa pun.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "kartu_tamu",
+          "label": "Kamu lihat siapa di parkiran saat pulang?",
+          "syarat": "k_kartu_dimas_pergi",
+          "syarat_bukti": "kartu",
+          "syarat_tersangka": "lestari",
+          "teks_terkunci": "(Perlu hasil pemeriksaan kartu tamu dari Lab Forensik terlebih dahulu.)",
+          "respon": "Saya buru-buru pulang sekitar setengah delapan sampai lupa kartu tamu. Waktu itu mobil Bu Lestari masih ada di parkiran.",
+          "buka_petunjuk": "w_dimas_lihat_mobil",
+          "petunjuk_teks": "Saat Dimas pulang 19.30, mobil Lestari masih ada di parkiran."
+        }
+      ]
+    }
+  ],
+  "penjara": {
+    "pelaku": "lestari",
+    "minimal_petunjuk": 3,
+    "petunjuk_penentu": [
+      "k_pisau_lestari",
+      "k_gelas_lestari",
+      "p_log_gerbang",
+      "p_motif_selisih",
+      "w_dimas_lihat_mobil",
+      "l_ngaku_kembali"
+    ],
+    "pesan_kurang_bukti": "Bukti belum cukup untuk dakwaan. Kumpulkan minimal 3 petunjuk penentu dari Lab Forensik, Kantor Polisi, atau Interogasi.",
+    "pesan_salah_tuduh": "Tuduhan meleset! %s memiliki alibi atau bukti yang tidak mengarah sebagai pelaku. Satu bintang TKP hilang.",
+    "pengakuan": [
+      "Lestari terdiam lama sebelum akhirnya menunduk. Tidak ada lagi nada laporan yang rapi.",
+      "\"Rina menemukan selisih 1.200 porsi dan 900 porsi bahan itu. Malam itu dia menunjukkannya kepada saya sambil minum teh.\"",
+      "\"Saya memohon agar laporannya ditunda, tapi dia menolak. Saya panik... saya mengambil pisau dari talenan dan menusuknya.\"",
+      "\"Saya menyeka gagang pisau dengan sarung tangan Pak Budi dari tempat sampah, membuangnya dekat pintu agar dia dicurigai, lalu keluar gerbang pukul 22.52.\"",
+      "Inspektur Hendra segera mengamankan Lestari ke sel tahanan. Detektif menutup buku catatannya—kasus Dapur SPPG resmi terpecahkan."
+    ]
+  }
+}

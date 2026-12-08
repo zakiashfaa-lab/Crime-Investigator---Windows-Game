@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://3hqknyd123mt"]
+
+[ext_resource type="Script" uid="uid://bngx05knwkwtp" path="res://scripts/tkp.gd" id="1_dgpj3"]
+[ext_resource type="PackedScene" uid="uid://b0qrxrwxu207v" path="res://scenes/objek_bukti.tscn" id="1_qil1d"]
+[ext_resource type="Texture2D" uid="uid://snoq0erltirm" path="res://assets/backgrounds/sekolah.png" id="2_bg"]
+[ext_resource type="Script" uid="uid://b4m0u4caaqp3i" path="res://scripts/ikon_jam.gd" id="3_jam"]
+[ext_resource type="Script" uid="uid://bvrjwvnl5uva3" path="res://scripts/bar_bintang_xp.gd" id="4_bar"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="5_pause"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.117647, 0.137255, 0.156863, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.247059, 0.662745, 0.627451, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TKP" type="Node2D" unique_id=1185556743]
+script = ExtResource("1_dgpj3")
+
+[node name="Background" type="TextureRect" parent="." unique_id=456820856]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="Bukti" type="Node2D" parent="." unique_id=988646302]
+
+[node name="TasAlya" parent="Bukti" unique_id=182281743 instance=ExtResource("1_qil1d")]
+position = Vector2(0, 340)
+scale = Vector2(2.038242, 2.8193438)
+id = "tas_sekolah"
+nama = "Tas Alya"
+ukuran = Vector2(170, 220)
+hitbox_polygon = PackedVector2Array(10, 25, 29, 10, 70, 0, 118, 8, 153, 38, 164, 116, 155, 178, 130, 207, 48, 215, 12, 193, 0, 125)
+
+[node name="PonselAlya" parent="Bukti" unique_id=2052944222 instance=ExtResource("1_qil1d")]
+position = Vector2(772, 344)
+id = "ponsel"
+nama = "Ponsel Alya"
+ukuran = Vector2(112, 60)
+hitbox_polygon = PackedVector2Array(5, 12, 95, 5, 109, 15, 105, 50, 12, 56, 3, 42)
+
+[node name="SuratSobek" parent="Bukti" unique_id=1984003817 instance=ExtResource("1_qil1d")]
+position = Vector2(1088, 367)
+id = "surat_loker"
+nama = "Surat Sobek"
+ukuran = Vector2(280, 82)
+hitbox_polygon = PackedVector2Array(3, 18, 122, 1, 151, 6, 274, 19, 269, 71, 158, 65, 124, 77, 12, 73)
+
+[node name="KancingSeragam" parent="Bukti" unique_id=1716945968 instance=ExtResource("1_qil1d")]
+position = Vector2(433, 501)
+id = "kancing_seragam"
+nama = "Kancing Seragam"
+ukuran = Vector2(38, 36)
+hitbox_polygon = PackedVector2Array(5, 4, 27, 2, 35, 13, 31, 31, 10, 34, 2, 19)
+
+[node name="KartuAkses" parent="Bukti" unique_id=229177817 instance=ExtResource("1_qil1d")]
+position = Vector2(332, 396)
+id = "kartu_akses"
+nama = "Kartu Akses"
+ukuran = Vector2(56, 36)
+hitbox_polygon = PackedVector2Array(3, 6, 47, 2, 53, 10, 48, 31, 8, 34, 1, 22)
+
+[node name="SarungTangan" parent="Bukti" unique_id=882758696 instance=ExtResource("1_qil1d")]
+position = Vector2(505, 180)
+id = "sarung_tangan"
+nama = "Sarung Tangan Kuning"
+ukuran = Vector2(74, 55)
+hitbox_polygon = PackedVector2Array(2, 20, 10, 10, 23, 12, 32, 3, 44, 8, 54, 17, 69, 12, 73, 32, 60, 46, 47, 39, 35, 52, 23, 42, 12, 48, 3, 36)
+
+[node name="KapurBiru" parent="Bukti" unique_id=1751674892 instance=ExtResource("1_qil1d")]
+position = Vector2(904, 342)
+id = "kapur_biru"
+nama = "Serbuk Kapur Biru"
+ukuran = Vector2(36, 58)
+hitbox_polygon = PackedVector2Array(10, 1, 26, 3, 32, 51, 25, 56, 8, 52, 4, 9)
+
+[node name="KerokanKuku" parent="Bukti" unique_id=1856505356 instance=ExtResource("1_qil1d")]
+position = Vector2(932, 362)
+id = "kerokan_kuku"
+nama = "Sampel Kerokan Kuku"
+ukuran = Vector2(75, 42)
+hitbox_polygon = PackedVector2Array(5, 14, 58, 3, 64, 12, 62, 29, 12, 39, 5, 28)
+
+[node name="LembarRemedial" parent="Bukti" unique_id=1165408433 instance=ExtResource("1_qil1d")]
+position = Vector2(1158, 490)
+id = "lembar_remedial"
+nama = "Lembar Remedial"
+ukuran = Vector2(270, 165)
+hitbox_polygon = PackedVector2Array(8, 14, 230, 2, 265, 24, 258, 145, 43, 161, 5, 135)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=705480645]
+
+[node name="HUDKiri" type="PanelContainer" parent="UI" unique_id=11443733]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 330.0
+offset_bottom = 132.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="Margin" type="MarginContainer" parent="UI/HUDKiri" unique_id=511808388]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="UI/HUDKiri/Margin" unique_id=691687380]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KotakJam" type="HBoxContainer" parent="UI/HUDKiri/Margin/VBox" unique_id=1782286210]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IkonJam" type="Control" parent="UI/HUDKiri/Margin/VBox/KotakJam" unique_id=1019565062]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_jam")
+
+[node name="LabelWaktu" type="Label" parent="UI/HUDKiri/Margin/VBox/KotakJam" unique_id=1896395798]
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "00:30"
+
+[node name="LabelPenalti" type="Label" parent="UI/HUDKiri/Margin/VBox/KotakJam" unique_id=1058315233]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.32, 0.48, 1)
+theme_override_font_sizes/font_size = 15
+text = "-5 dtk!"
+
+[node name="KotakBintang" type="VBoxContainer" parent="UI/HUDKiri/Margin/VBox" unique_id=701296107]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="InfoBintang" type="HBoxContainer" parent="UI/HUDKiri/Margin/VBox/KotakBintang" unique_id=704093575]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelBintangHUD" type="Label" parent="UI/HUDKiri/Margin/VBox/KotakBintang/InfoBintang" unique_id=386307204]
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "★★★"
+
+[node name="LabelKesempatan" type="Label" parent="UI/HUDKiri/Margin/VBox/KotakBintang/InfoBintang" unique_id=901033912]
+custom_minimum_size = Vector2(185, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 14
+text = "Hard | Sisa Salah: 5/5"
+
+[node name="BarBintangXP" type="Control" parent="UI/HUDKiri/Margin/VBox/KotakBintang" unique_id=182137279]
+custom_minimum_size = Vector2(282, 16)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_bar")
+
+[node name="InfoAturan" type="Label" parent="UI/HUDKiri/Margin/VBox/KotakBintang" unique_id=993501180]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.76, 1)
+theme_override_font_sizes/font_size = 11
+text = "Klik salah: -5 dtk & bar berkurang"
+
+[node name="BtnPause" type="Button" parent="UI" unique_id=98682916]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 58.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 16
+text = "|| Jeda"
+
+[node name="DaftarBukti" type="HBoxContainer" parent="UI" unique_id=1308685871]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ToastDetektif" type="PanelContainer" parent="UI" unique_id=1714492929]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = -122.0
+offset_right = -180.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="Margin" type="MarginContainer" parent="UI/ToastDetektif" unique_id=72313288]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="LabelToast" type="Label" parent="UI/ToastDetektif/Margin" unique_id=2010315108]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PauseMenu" parent="UI" unique_id=1410096566 instance=ExtResource("5_pause")]

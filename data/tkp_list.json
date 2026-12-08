@@ -1,0 +1,23 @@
+[
+  {
+    "id": "dapur",
+    "nama": "Dapur SPPG",
+    "level": 1,
+    "scene": "res://scenes/tkp_level1.tscn",
+    "thumbnail": "res://assets/backgrounds/tkp_dapur.png"
+  },
+  {
+    "id": "apartemen",
+    "nama": "Apartemen",
+    "level": 2,
+    "scene": "res://scenes/tkp_level2.tscn",
+    "thumbnail": "res://assets/ui/cards/apartemen_tkp.png"
+  },
+  {
+    "id": "level3",
+    "nama": "Ruang Arsip SMA",
+    "level": 3,
+    "scene": "res://scenes/tkp_level3.tscn",
+    "thumbnail": "res://assets/backgrounds/sekolah.png"
+  }
+]

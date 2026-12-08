@@ -1,0 +1,214 @@
+{
+  "id": "kasus_2",
+  "judul": "Kasus 2: Apartemen",
+  "ringkasan": "Maya Putri, auditor rekonsiliasi pengiriman perusahaan ekspedisi, ditemukan tewas di apartemennya di dekat pecahan kaca dan kursi terbalik. Cangkir kopi yang tumpah membuka kemungkinan racun, sementara luka pada tubuhnya mungkin berasal dari pecahan kaca.",
+  "pembuka": [
+    {
+      "pembicara": "Inspektur Hendra",
+      "kode": "polisi",
+      "teks": "Maya Putri, auditor perusahaan ekspedisi, ditemukan di apartemennya pagi ini. Cangkirnya tumpah, kursi terbalik, dan ada pecahan kaca di dekat tubuhnya. Kita belum tahu apakah ia diracun atau terluka oleh kaca."
+    },
+    {
+      "pembicara": "Detektif",
+      "kode": "detektif",
+      "teks": "Saya mulai dari apartemen dan akan memeriksa alibi mereka satu per satu."
+    }
+  ],
+  "dialog_bukti_tkp": {
+    "mayat_apartemen": "Ada luka tusuk yang mungkin berasal dari pecahan kaca. Kita perlu memastikan penyebab kematian lewat autopsi.",
+    "gelas_kopi": "Cangkir kopi tergeletak miring dengan minuman tumpah. Apakah ada racun, atau korban menjatuhkannya saat panik?",
+    "pecahan_kaca": "Pecahan kaca berserakan di samping kursi yang terbalik. Salah satu pecahannya tampak bernoda.",
+    "ponsel": "Ponsel Maya tertinggal di atas sofa. Layarnya masih menyala dan ada rekaman yang belum diputar.",
+    "kunci_duplikat": "Sebuah kunci tergeletak di samping pecahan kaca. Kunci itu mungkin milik penghuni atau orang yang punya akses."
+  },
+  "bukti": [
+    {
+      "id": "mayat_apartemen",
+      "nama": "Hasil autopsi Maya",
+      "aksi_lab": "Periksa waktu dan penyebab kematian",
+      "hasil": "Maya meninggal antara pukul 22.00–22.30 akibat luka tusuk dalam. Bentuk luka sesuai dengan pecahan kaca besar dari lokasi. Tidak ditemukan racun dalam sampel tubuh; penyebab kematian bukan keracunan.",
+      "petunjuk_id": "a_autopsi",
+      "petunjuk_teks": "Maya meninggal pukul 22.00–22.30 akibat luka tusuk yang cocok dengan pecahan kaca; racun tidak ditemukan.",
+      "catatan": "Luka tusuk kaca menyebabkan kematian; sampel toksikologi negatif."
+    },
+    {
+      "id": "gelas_kopi",
+      "nama": "Secangkir Kopi",
+      "aksi_lab": "Uji racun dan periksa sidik jari",
+      "hasil": "Sampel minuman tidak mengandung racun. Sidik jari Maya dan Doni ada pada cangkir; residunya menunjukkan Doni meminumnya bersama Maya sekitar pukul 19.35 setelah memperbaiki AC. Minuman tumpah saat cangkir terguling, tetapi tidak dapat dipastikan apakah karena panik atau saat pergulatan.",
+      "petunjuk_id": "a_gelas_lestari",
+      "petunjuk_teks": "Tidak ada racun pada kopi. Sidik jari Doni berasal dari kunjungan servis AC pukul 19.20, jauh sebelum waktu kematian.",
+      "catatan": "Kopi tidak beracun; cangkir tumpah saat terguling dan sidik jari Doni berasal dari kunjungan servis sebelumnya."
+    },
+    {
+      "id": "pecahan_kaca",
+      "nama": "Pecahan kaca di samping kursi",
+      "aksi_lab": "Cocokkan noda dan luka pada tubuh Maya",
+      "hasil": "Darah pada pecahan besar cocok dengan Maya. Bentuk tepi pecahan cocok dengan luka tusuk yang menyebabkan kematiannya. Pecahan berasal dari benda kaca di dalam ruangan, bukan jendela.",
+      "petunjuk_id": "a_kaca_dari_dalam",
+      "petunjuk_teks": "Pecahan kaca dari dalam ruangan menyebabkan luka fatal Maya; cangkir kopi bukan sumber racun.",
+      "catatan": "Darah Maya ditemukan pada pecahan yang bentuknya cocok dengan luka fatal."
+    },
+    {
+      "id": "ponsel",
+      "nama": "Ponsel",
+      "aksi_lab": "Pulihkan rekaman suara terakhir",
+      "hasil": "Rekaman suara di ponsel yang ditemukan di sofa berisi Maya berkata, “Anto, catatan setoran COD dan kuitansi pengiriman itu akan saya serahkan ke Inspektur Hendra besok.” Rekaman dibuat pukul 21.41, tak lama sebelum perkiraan waktu kematian.",
+      "petunjuk_id": "a_ponsel_motif",
+      "petunjuk_teks": "Maya hendak menyerahkan catatan yang mengaitkan Anto dengan selisih setoran COD dan kuitansi pengiriman.",
+      "catatan": "Rekaman terakhir Maya menyebut catatan setoran COD yang akan diserahkan kepada Inspektur Hendra."
+    },
+    {
+      "id": "kunci_duplikat",
+      "nama": "Kunci",
+      "aksi_lab": "Periksa sidik jari dan asal kunci",
+      "hasil": "Kunci ini adalah duplikat akses apartemen yang dibuat kurang dari seminggu lalu. Sidik jari yang dapat dibaca cocok dengan Anto. Tidak ada tanda pintu dibobol, sehingga pembawanya dapat masuk tanpa merusak pintu.",
+      "petunjuk_id": "a_kunci_budi",
+      "petunjuk_teks": "Kunci duplikat di dekat pecahan kaca memiliki sidik jari Anto; pintu apartemen tidak dibobol.",
+      "catatan": "Kunci duplikat dengan sidik jari Anto ditemukan di samping pecahan kaca."
+    }
+  ],
+  "petunjuk_polisi": [
+    {
+      "id": "a_cctv_budi",
+      "judul": "Periksa CCTV lift",
+      "syarat": "a_kunci_budi",
+      "teks_terkunci": "Hendra: \"Kita belum punya dasar untuk meminta rekaman. Periksa dulu kunci yang ditemukan.\"",
+      "hasil": "CCTV lift menunjukkan Anto kembali ke lantai apartemen pukul 21.58 dan pergi pukul 22.27. Sebelumnya ia mengaku sudah meninggalkan gedung pukul 20.00 dan tidak kembali."
+    },
+    {
+      "id": "a_motif_ponsel",
+      "judul": "Cocokkan rekaman ponsel dan kuitansi",
+      "syarat": "a_ponsel_motif",
+      "teks_terkunci": "Hendra: \"Pulihkan dulu rekaman dari ponsel Maya. Kita perlu tahu kuitansi apa yang hendak ia serahkan.\"",
+      "hasil": "Rekap setoran COD mencatat selisih uang dari beberapa paket yang dibawa Anto, sementara kuitansi menunjukkan beberapa paket berstatus terkirim tetapi uang COD-nya tidak disetorkan. Rekaman di ponsel Maya menunjukkan ia berniat menyerahkan catatan itu kepada Hendra pagi berikutnya."
+    }
+  ],
+  "tersangka": [
+    {
+      "id": "budi",
+      "nama": "Anto",
+      "peran": "Kurir paket",
+      "potret": "res://assets/characters/anto_kurir.png",
+      "salam": "Saya kurir yang biasa mengantar paket ke gedung ini. Saya mengantar paket ke apartemen Maya dan pergi sebelum malam. Saya tidak kembali lagi.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Kapan terakhir kamu ke apartemen Maya?",
+          "syarat": "",
+          "respon": "Saya mengantar paket sekitar pukul delapan malam, lalu langsung pergi. Setelah itu saya tidak kembali ke sana.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "kunci",
+          "label": "Kenapa kunci duplikatmu ditemukan dekat pecahan kaca?",
+          "syarat": "a_kunci_budi",
+          "syarat_bukti": "kunci_duplikat",
+          "teks_terkunci": "Periksa kunci duplikat di Lab Forensik terlebih dahulu.",
+          "respon": "Maya pernah menitipkan kunci itu supaya saya bisa mengantar paket saat dia tidak ada. Saya kira sudah mengembalikannya. Saya tidak tahu bagaimana kunci itu bisa berada di dekat pecahan kaca.",
+          "buka_petunjuk": "w_budi_kunci",
+          "petunjuk_teks": "Anto mengakui pernah memegang kunci duplikat apartemen yang ditemukan di dekat pecahan kaca."
+        },
+        {
+          "id": "cctv",
+          "label": "Apa yang terjadi saat kamu kembali ke apartemen?",
+          "syarat": "a_cctv_budi",
+          "teks_terkunci": "Minta Inspektur Hendra memeriksa rekaman CCTV terlebih dahulu.",
+          "respon": "Saya kembali untuk mengambil catatan setoran dan kuitansi. Kami bertengkar. Kursi sampai terbalik dan kaca pecah. Saya mendorong Maya dalam keadaan marah... Dia jatuh ke pecahan kaca. Saya panik, lalu kabur.",
+          "buka_petunjuk": "w_budi_mengubah_alibi",
+          "petunjuk_teks": "Anto mengubah alibi dan mengakui berada di apartemen saat kursi terbalik serta kaca pecah."
+        }
+      ]
+    },
+    {
+      "id": "lestari",
+      "nama": "Doni",
+      "peran": "Teknisi servis AC",
+      "potret": "res://assets/characters/doni_teknisi_ac.png",
+      "salam": "Saya datang untuk memperbaiki AC Maya. Setelah selesai, kami sempat minum kopi, lalu saya pulang.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Kapan terakhir bertemu Maya?",
+          "syarat": "",
+          "respon": "Saya datang sekitar pukul 19.20 untuk memperbaiki AC. Setelah selesai, Maya menawarkan kopi. Saya pulang sebelum pukul 19.45; cangkirnya masih berdiri di meja.",
+          "buka_petunjuk": "w_lestari_waktu",
+          "petunjuk_teks": "Doni mengaku meninggalkan apartemen pukul 19.45, lebih dari dua jam sebelum perkiraan kematian."
+        },
+        {
+          "id": "gelas_ditemukan",
+          "label": "Kamu sempat minum kopi dengan Maya?",
+          "syarat_bukti": "gelas_kopi",
+          "respon": "Iya. Kami minum kopi sekitar pukul 19.35. Saya pergi sebelum pukul 19.45.",
+          "buka_petunjuk": "",
+          "petunjuk_teks": ""
+        },
+        {
+          "id": "gelas",
+          "label": "Apa hasil pemeriksaan kopi itu?",
+          "syarat": "a_gelas_lestari",
+          "teks_terkunci": "Tunggu hasil uji racun dan sidik jari cangkir dari Lab Forensik terlebih dahulu.",
+          "respon": "Saya tidak meracuni kopinya. Saya memang minum kopi bersama Maya setelah memperbaiki AC, tapi saya sudah pergi sebelum cangkir itu jatuh.",
+          "buka_petunjuk": "w_lestari_gelas",
+          "petunjuk_teks": "Kecurigaan pada Doni adalah petunjuk tipuan: kopi tidak beracun dan ia pergi sebelum cangkir terguling."
+        }
+      ]
+    },
+    {
+      "id": "dimas",
+      "nama": "Mutia",
+      "peran": "Housekeeper apartemen",
+      "potret": "res://assets/characters/mutia_housekeeper.png",
+      "salam": "Saya bekerja sebagai housekeeper di gedung ini. Sore itu saya merapikan apartemen Maya, lalu pulang sebelum malam.",
+      "topik": [
+        {
+          "id": "alibi",
+          "label": "Kapan terakhir bekerja di apartemen Maya?",
+          "syarat": "",
+          "respon": "Saya selesai merapikan apartemen sekitar pukul 18.10. Petugas gedung mencatat saya keluar sepuluh menit kemudian.",
+          "buka_petunjuk": "w_dimas_waktu",
+          "petunjuk_teks": "Mutia tercatat meninggalkan gedung pukul 18.20, sebelum Doni dan jauh sebelum waktu kematian."
+        },
+        {
+          "id": "jendela",
+          "label": "Bagaimana keadaan ruang tamu saat kamu pergi?",
+          "syarat": "a_kaca_dari_dalam",
+          "syarat_bukti": "pecahan_kaca",
+          "syarat_tersangka": "lestari",
+          "teks_terkunci": "Analisis pecahan kaca di Lab Forensik terlebih dahulu.",
+          "respon": "Saat saya selesai, sekitar pukul 18.20, kursinya masih berdiri dan belum ada pecahan kaca di lantai.",
+          "buka_petunjuk": "w_dimas_jendela",
+          "petunjuk_teks": "Kursi masih berdiri dan belum ada pecahan kaca saat Mutia pergi pukul 18.20; kejadian itu berlangsung kemudian."
+        }
+      ]
+    }
+  ],
+  "penjara": {
+    "pelaku": "budi",
+    "minimal_petunjuk": 3,
+    "petunjuk_penentu": [
+      "a_autopsi",
+      "a_gelas_lestari",
+      "a_kaca_dari_dalam",
+      "a_ponsel_motif",
+      "a_kunci_budi",
+      "a_cctv_budi",
+      "a_motif_ponsel",
+      "w_budi_kunci",
+      "w_budi_mengubah_alibi",
+      "w_lestari_waktu",
+      "w_lestari_gelas",
+      "w_dimas_waktu",
+      "w_dimas_jendela"
+    ],
+    "pesan_kurang_bukti": "Bukti belum cukup untuk dakwaan. Periksa temuan di Lab, cocokkan kronologi, dan interogasi para saksi.",
+    "pesan_salah_tuduh": "Tuduhan terhadap %s belum cocok dengan catatan penyelidikan. Periksa lagi bukti dan alibi.",
+    "pengakuan": [
+      "Anto menatap rekaman CCTV, catatan setoran COD, dan kuitansi yang sudah disusun di meja.",
+      "\"Maya tahu ada uang COD yang tidak saya setorkan. Saya datang untuk mengambil catatan dan kuitansi itu, tapi dia bilang akan menyerahkannya ke Hendra.\"",
+      "\"Saya kembali untuk mengambil catatan itu. Kami bertengkar, kursi terbalik dan benda kaca di dekatnya pecah. Cangkir kopi juga terguling. Saya mendorong Maya dalam keadaan marah; ia jatuh dan tertusuk pecahan itu. Saya panik, meninggalkan kunci di dekat pecahan kaca, lalu kabur.\"",
+      "Anto mengakui bahwa tindakannya menyebabkan kematian Maya. Inspektur Hendra mengamankannya dan kasus Apartemen resmi terpecahkan."
+    ]
+  }
+}

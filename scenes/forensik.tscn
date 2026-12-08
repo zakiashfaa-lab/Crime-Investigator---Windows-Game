@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/forensik.gd" id="1_forensik"]
+[ext_resource type="Texture2D" uid="uid://dxu5bxcd0mob6" path="res://assets/backgrounds/forensik.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cdqqtqlhha3i6" path="res://assets/characters/forensik_default.png" id="3_karakter"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.117647, 0.137255, 0.156863, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.247059, 0.662745, 0.627451, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Forensik" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_forensik")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="Karakter" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -540.0
+offset_right = -20.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3_karakter")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PanelAksi" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 80.0
+offset_right = 560.0
+offset_bottom = 480.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="PanelAksi"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="PanelAksi/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="JudulAksi" type="Label" parent="PanelAksi/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.247059, 0.662745, 0.627451, 1)
+theme_override_font_sizes/font_size = 20
+text = "Meja Analisis Barang Bukti"
+
+[node name="Scroll" type="ScrollContainer" parent="PanelAksi/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DaftarLab" type="VBoxContainer" parent="PanelAksi/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PanelInfo" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -200.0
+offset_right = -390.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="PanelInfo"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="PanelInfo/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BarInfo" type="HBoxContainer" parent="PanelInfo/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Judul" type="Label" parent="PanelInfo/Margin/VBox/BarInfo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.247059, 0.662745, 0.627451, 1)
+theme_override_font_sizes/font_size = 22
+text = "Lab Forensik"
+
+[node name="LabelTimer" type="Label" parent="PanelInfo/Margin/VBox/BarInfo"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.75, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "3 detik"
+
+[node name="Keterangan" type="Label" parent="PanelInfo/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.784314, 1)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="BtnKembali" type="Button" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 190.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 16
+text = "← Kembali ke Lobi"
