@@ -1,12 +1,16 @@
 extends Control
 
 const TITLE_BG_PATHS := [
+	"res://assets/ui/main_menu.png",
 	"res://assets/backgrounds/main_screen.png",
 	"res://assets/ui/title_bg.png",
 ]
+const BAKED_TITLE_BG := "res://assets/ui/main_menu.png"
 const POLICE_SCENE_PATH := "res://scenes/polisi.tscn"
 
 @onready var background: TextureRect = $Background
+@onready var judul: Label = $Judul
+@onready var menu_container: VBoxContainer = $MenuContainer
 @onready var btn_mulai: Button = $MenuContainer/BtnMulai
 @onready var btn_continue: Button = $MenuContainer/BtnContinue
 @onready var btn_pengaturan: Button = $MenuContainer/BtnPengaturan
@@ -17,6 +21,9 @@ const POLICE_SCENE_PATH := "res://scenes/polisi.tscn"
 @onready var sfx_slider: HSlider = $OverlayPengaturan/PanelPengaturan/Margin/VBox/BarisSFX/SfxSlider
 @onready var sfx_value_label: Label = $OverlayPengaturan/PanelPengaturan/Margin/VBox/BarisSFX/SfxValueLabel
 @onready var btn_kembali: Button = $OverlayPengaturan/PanelPengaturan/Margin/VBox/BtnKembali
+
+
+var _sedang_keluar := false
 
 
 func _ready() -> void:
@@ -46,8 +53,10 @@ func _muat_latar() -> void:
 		if ResourceLoader.exists(path):
 			background.texture = load(path)
 			background.visible = true
+			judul.visible = (path != BAKED_TITLE_BG)
 			return
 	background.visible = false
+	judul.visible = true
 
 
 func _sinkron_slider() -> void:
@@ -58,11 +67,38 @@ func _sinkron_slider() -> void:
 
 
 func _on_mulai_pressed() -> void:
+	if _sedang_keluar:
+		return
+	_animasi_smooth_out()
 	GameManager.mulai_game_baru()
-	get_tree().change_scene_to_file(POLICE_SCENE_PATH)
+	GameManager.pindah_scene_halus(POLICE_SCENE_PATH)
+
 
 func _on_continue_pressed() -> void:
-	GameManager.lanjutkan_game()
+	if _sedang_keluar:
+		return
+	var tujuan := GameManager.get_tujuan_lanjutkan()
+	if tujuan.is_empty():
+		return
+	_animasi_smooth_out()
+	GameManager.pindah_scene_halus(tujuan)
+
+
+func _animasi_smooth_out() -> void:
+	_sedang_keluar = true
+	btn_mulai.disabled = true
+	btn_continue.disabled = true
+	btn_pengaturan.disabled = true
+	btn_keluar.disabled = true
+
+	background.pivot_offset = background.size * 0.5
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.set_trans(Tween.TRANS_CUBIC)
+	tw.set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(menu_container, "modulate:a", 0.0, 0.45)
+	tw.tween_property(menu_container, "position:x", menu_container.position.x - 36.0, 0.45)
+	tw.tween_property(background, "scale", Vector2(1.05, 1.05), 0.55)
 
 
 func _on_pengaturan_pressed() -> void:

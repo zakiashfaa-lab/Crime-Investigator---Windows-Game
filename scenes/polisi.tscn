@@ -131,6 +131,23 @@ layout_mode = 2
 visible = false
 text = "Lanjut"
 
+[node name="KotakPilihanTKP" type="HBoxContainer" parent="PanelInfo/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnLangsungTKP" type="Button" parent="PanelInfo/Margin/VBox/KotakPilihanTKP"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Langsung ke TKP"
+
+[node name="BtnNantiDulu" type="Button" parent="PanelInfo/Margin/VBox/KotakPilihanTKP"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Nanti Dulu"
+
 [node name="BtnKembali" type="Button" parent="."]
 layout_mode = 0
 offset_left = 24.0

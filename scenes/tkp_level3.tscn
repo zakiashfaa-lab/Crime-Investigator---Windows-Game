@@ -32,8 +32,8 @@ expand_mode = 1
 [node name="Bukti" type="Node2D" parent="." unique_id=988646302]
 
 [node name="TasAlya" parent="Bukti" unique_id=182281743 instance=ExtResource("1_qil1d")]
-position = Vector2(0, 340)
-scale = Vector2(2.038242, 2.8193438)
+position = Vector2(20, 356)
+scale = Vector2(0.8, 0.86)
 id = "tas_sekolah"
 nama = "Tas Alya"
 ukuran = Vector2(170, 220)
@@ -47,28 +47,30 @@ ukuran = Vector2(112, 60)
 hitbox_polygon = PackedVector2Array(5, 12, 95, 5, 109, 15, 105, 50, 12, 56, 3, 42)
 
 [node name="SuratSobek" parent="Bukti" unique_id=1984003817 instance=ExtResource("1_qil1d")]
-position = Vector2(1088, 367)
+position = Vector2(1014, 372)
+scale = Vector2(0.82, 1.0)
 id = "surat_loker"
 nama = "Surat Sobek"
 ukuran = Vector2(280, 82)
 hitbox_polygon = PackedVector2Array(3, 18, 122, 1, 151, 6, 274, 19, 269, 71, 158, 65, 124, 77, 12, 73)
 
 [node name="KancingSeragam" parent="Bukti" unique_id=1716945968 instance=ExtResource("1_qil1d")]
-position = Vector2(433, 501)
+position = Vector2(430, 506)
 id = "kancing_seragam"
 nama = "Kancing Seragam"
 ukuran = Vector2(38, 36)
 hitbox_polygon = PackedVector2Array(5, 4, 27, 2, 35, 13, 31, 31, 10, 34, 2, 19)
 
 [node name="KartuAkses" parent="Bukti" unique_id=229177817 instance=ExtResource("1_qil1d")]
-position = Vector2(332, 396)
+position = Vector2(334, 401)
 id = "kartu_akses"
 nama = "Kartu Akses"
 ukuran = Vector2(56, 36)
 hitbox_polygon = PackedVector2Array(3, 6, 47, 2, 53, 10, 48, 31, 8, 34, 1, 22)
 
 [node name="SarungTangan" parent="Bukti" unique_id=882758696 instance=ExtResource("1_qil1d")]
-position = Vector2(505, 180)
+position = Vector2(510, 185)
+scale = Vector2(0.6, 0.75)
 id = "sarung_tangan"
 nama = "Sarung Tangan Kuning"
 ukuran = Vector2(74, 55)
@@ -89,7 +91,8 @@ ukuran = Vector2(75, 42)
 hitbox_polygon = PackedVector2Array(5, 14, 58, 3, 64, 12, 62, 29, 12, 39, 5, 28)
 
 [node name="LembarRemedial" parent="Bukti" unique_id=1165408433 instance=ExtResource("1_qil1d")]
-position = Vector2(1158, 490)
+position = Vector2(1053, 470)
+scale = Vector2(0.8, 0.78)
 id = "lembar_remedial"
 nama = "Lembar Remedial"
 ukuran = Vector2(270, 165)

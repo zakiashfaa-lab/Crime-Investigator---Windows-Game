@@ -11,6 +11,9 @@ extends "res://scripts/ruang_lokasi.gd"
 var langkah_pengakuan: int = -1
 var daftar_pengakuan: Array = []
 var tombol_tuduh: Array[Button] = []
+var kartu_tersangka: Dictionary = {}
+var _tween_kartu: Dictionary = {}
+var _tween_info: Tween
 
 func _ready() -> void:
 	super._ready()
@@ -65,7 +68,10 @@ func _perbarui_dakwaan() -> void:
 func _bangun_tombol_tuduh() -> void:
 	bersihkan_anak(kotak_tuduh)
 	tombol_tuduh.clear()
+	kartu_tersangka.clear()
+	_tween_kartu.clear()
 	var tersangka: Array = GameManager.kasus_data.get("tersangka", [])
+	var indeks: int = 0
 	for t in tersangka:
 		if not (t is Dictionary):
 			continue
@@ -102,8 +108,63 @@ func _bangun_tombol_tuduh() -> void:
 		kartu.add_child(portrait)
 		kotak_tuduh.add_child(kartu)
 		tombol_tuduh.append(btn)
+		kartu_tersangka[id_t] = kartu
+		_pasang_hover_kartu_tuduh(kartu, btn, portrait)
+		_animasi_masuk_kartu_tuduh(kartu, indeks)
+		indeks += 1
 
 	_perbarui_dakwaan()
+
+func _animasi_masuk_kartu_tuduh(kartu: VBoxContainer, indeks: int) -> void:
+	kartu.pivot_offset = Vector2(110, 65)
+	kartu.modulate.a = 0.0
+	kartu.scale = Vector2(0.94, 0.94)
+	var tw := create_tween()
+	if indeks > 0:
+		tw.tween_interval(indeks * 0.05)
+	tw.set_parallel(true)
+	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(kartu, "modulate:a", 1.0, 0.20)
+	tw.tween_property(kartu, "scale", Vector2.ONE, 0.20)
+
+func _pasang_hover_kartu_tuduh(kartu: VBoxContainer, btn: Button, portrait: TextureRect) -> void:
+	btn.mouse_entered.connect(func() -> void:
+		if btn.disabled:
+			return
+		_animasi_hover_kartu_tuduh(kartu, portrait, Vector2(1.05, 1.05), Color(1.14, 1.14, 1.14, 1.0))
+	)
+	btn.mouse_exited.connect(func() -> void:
+		_animasi_hover_kartu_tuduh(kartu, portrait, Vector2.ONE, Color.WHITE)
+	)
+
+func _animasi_hover_kartu_tuduh(kartu: VBoxContainer, portrait: TextureRect, skala: Vector2, warna_potret: Color) -> void:
+	kartu.pivot_offset = kartu.size * 0.5
+	if _tween_kartu.has(kartu) and is_instance_valid(_tween_kartu[kartu]):
+		_tween_kartu[kartu].kill()
+	var tw := create_tween().set_parallel(true)
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween_kartu[kartu] = tw
+	tw.tween_property(kartu, "scale", skala, 0.11)
+	tw.tween_property(portrait, "modulate", warna_potret, 0.11)
+
+func _getar_kartu(kartu: Control) -> void:
+	if not is_instance_valid(kartu):
+		return
+	kartu.pivot_offset = kartu.size * 0.5
+	var asal_rot := kartu.rotation
+	var tw := create_tween()
+	for sudut in [4.0, -4.0, 2.5, -2.5, 0.0]:
+		tw.tween_property(kartu, "rotation", asal_rot + deg_to_rad(sudut), 0.035)
+
+func _animasi_teks_info() -> void:
+	if is_instance_valid(_tween_info):
+		_tween_info.kill()
+	label_judul.modulate.a = 0.25
+	label_ket.modulate.a = 0.25
+	_tween_info = create_tween().set_parallel(true)
+	_tween_info.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween_info.tween_property(label_judul, "modulate:a", 1.0, 0.13)
+	_tween_info.tween_property(label_ket, "modulate:a", 1.0, 0.13)
 
 func _style_tombol_tuduh(warna_latar: Color, warna_bingkai: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -132,6 +193,7 @@ func _ajukan_tuduhan(id_t: String, nama_t: String) -> void:
 		if jumlah < min_p:
 			label_judul.text = "Bukti Belum Cukup"
 			label_ket.text = str(data_penjara.get("pesan_kurang_bukti", "Bukti belum cukup untuk dakwaan."))
+			_animasi_teks_info()
 			return
 		GameManager.case_stage = "ACCUSED"
 		GameManager.simpan()
@@ -140,20 +202,31 @@ func _ajukan_tuduhan(id_t: String, nama_t: String) -> void:
 
 	bintang_tersisa = GameManager.kurangi_bintang_tkp()
 	_perbarui_dakwaan()
+	if kartu_tersangka.has(id_t):
+		_getar_kartu(kartu_tersangka[id_t])
 	label_judul.text = "Tuduhan Salah!"
 	if bintang_tersisa > 0:
 		label_ket.text = "Itu bukan dia. Satu bintang TKP hilang. Bintang tersisa: %d/3. Periksa lagi bukti dan catatan interogasi." % bintang_tersisa
 	else:
 		label_ket.text = "Itu bukan dia. Bintang TKP habis. Kembali ke lobi dan cari barang bukti di TKP untuk mendapatkan bintang sebelum menuduh lagi."
+	_animasi_teks_info()
 
 func _mulai_pengakuan(data_penjara: Dictionary) -> void:
-	kotak_tuduh.visible = false
 	for btn in tombol_tuduh:
 		btn.disabled = true
 	$BtnKembali.disabled = true
+	var tw := create_tween()
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(kotak_tuduh, "modulate:a", 0.0, 0.18)
+	tw.tween_callback(func() -> void:
+		kotak_tuduh.visible = false
+	)
 	daftar_pengakuan = data_penjara.get("pengakuan", [])
 	langkah_pengakuan = 0
 	btn_lanjut_pengakuan.visible = true
+	btn_lanjut_pengakuan.modulate.a = 0.0
+	var tw_btn := create_tween()
+	tw_btn.tween_property(btn_lanjut_pengakuan, "modulate:a", 1.0, 0.20)
 	label_judul.text = "Detektif"
 	label_ket.text = "Dia mengaku. Kasus ini tertutup."
 	_tampilkan_langkah_pengakuan()
@@ -163,7 +236,7 @@ func _tampilkan_langkah_pengakuan() -> void:
 		var bintang_akhir: int = GameManager.selesaikan_kasus_akhir()
 		if GameManager.memenuhi_syarat_ending():
 			GameManager.set_resume_scene("res://scenes/ending.tscn")
-			get_tree().change_scene_to_file("res://scenes/ending.tscn")
+			GameManager.pindah_scene_halus("res://scenes/ending.tscn", 0.30, 0.30)
 			return
 		var hasil := preload("res://scenes/hasil.tscn").instantiate()
 		add_child(hasil)
@@ -184,6 +257,7 @@ func _tampilkan_langkah_pengakuan() -> void:
 	label_judul.text = "Pengakuan %s (%d/%d)" % [nama_pelaku, langkah_pengakuan + 1, daftar_pengakuan.size()]
 	label_ket.text = "Dia mengaku. Kasus ini tertutup.\n\n" + str(daftar_pengakuan[langkah_pengakuan])
 	btn_lanjut_pengakuan.text = "Selesai & Lihat Hasil" if langkah_pengakuan == daftar_pengakuan.size() - 1 else "Lanjut"
+	_animasi_teks_info()
 
 func _on_lanjut_pengakuan() -> void:
 	langkah_pengakuan += 1

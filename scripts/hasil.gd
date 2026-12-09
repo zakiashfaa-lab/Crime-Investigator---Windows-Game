@@ -6,6 +6,13 @@ func _ready() -> void:
 	$Kotak/BtnLanjut.pressed.connect(_on_lanjut)
 	AudioManager.set_button_sound($Kotak/BtnUlangi, "menu_button")
 	AudioManager.set_button_sound($Kotak/BtnLanjut, "menu_button")
+	$Kotak.pivot_offset = $Kotak.size * 0.5
+	$Kotak.modulate.a = 0.0
+	$Kotak.scale = Vector2(0.92, 0.92)
+	var tw := create_tween().set_parallel(true)
+	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property($Kotak, "modulate:a", 1.0, 0.20)
+	tw.tween_property($Kotak, "scale", Vector2.ONE, 0.22)
 
 func tampil(
 	bintang: int,
@@ -39,12 +46,12 @@ func _on_lanjut() -> void:
 	get_tree().paused = false
 	if GameManager.memenuhi_syarat_ending() and not GameManager.ending_selesai:
 		GameManager.set_resume_scene("res://scenes/ending.tscn")
-		get_tree().change_scene_to_file("res://scenes/ending.tscn")
+		GameManager.pindah_scene_halus("res://scenes/ending.tscn", 0.28, 0.28)
 		return
 	if GameManager.mulai_kasus_berikutnya():
-		get_tree().change_scene_to_file("res://scenes/polisi.tscn")
+		GameManager.pindah_scene_halus("res://scenes/polisi.tscn", 0.26, 0.24)
 		return
 	GameManager.mode_hasil_penyelidikan = false
 	GameManager.mode_pemulihan_tkp = false
 	GameManager.simpan()
-	get_tree().change_scene_to_file("res://scenes/hub.tscn")
+	GameManager.pindah_scene_halus("res://scenes/hub.tscn", 0.26, 0.24)

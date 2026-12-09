@@ -59,7 +59,7 @@ func _on_restart() -> void:
 func _on_lobi() -> void:
 	get_tree().paused = false
 	GameManager.mode_hasil_penyelidikan = false
-	get_tree().change_scene_to_file("res://scenes/hub.tscn")
+	GameManager.pindah_scene_halus("res://scenes/hub.tscn", 0.25, 0.22)
 
 func _on_mute() -> void:
 	GameManager.set_audio(GameManager.volume_linear, not GameManager.muted)

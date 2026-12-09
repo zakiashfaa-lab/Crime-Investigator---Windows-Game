@@ -7,7 +7,7 @@ func _ready() -> void:
 	$BtnKembali.pressed.connect(_on_kembali)
 
 func _on_kembali() -> void:
-	get_tree().change_scene_to_file("res://scenes/hub.tscn")
+	GameManager.pindah_scene_halus("res://scenes/hub.tscn", 0.24, 0.22)
 
 func bersihkan_anak(wadah: Node) -> void:
 	for anak in wadah.get_children():

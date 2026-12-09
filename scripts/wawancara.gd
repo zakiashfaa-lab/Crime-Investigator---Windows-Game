@@ -4,9 +4,11 @@ extends "res://scripts/ruang_lokasi.gd"
 @onready var panel_aksi: PanelContainer = $PanelAksi
 @onready var judul_aksi: Label = $PanelAksi/Margin/VBox/JudulAksi
 @onready var daftar_topik: VBoxContainer = $PanelAksi/Margin/VBox/Scroll/DaftarTopik
+@onready var potret_detektif: TextureRect = $Detektif
 @onready var potret_tersangka: TextureRect = $Tersangka
 @onready var badge_tersangka: PanelContainer = $BadgeTersangka
 @onready var label_badge: Label = $BadgeTersangka/Margin/LabelBadge
+@onready var panel_info: PanelContainer = $PanelInfo
 @onready var label_judul: Label = $PanelInfo/Margin/VBox/Judul
 @onready var label_ket: Label = $PanelInfo/Margin/VBox/Keterangan
 @onready var btn_lanjut: Button = $PanelInfo/Margin/VBox/BtnLanjut
@@ -17,14 +19,33 @@ var topik_terbuka: Dictionary = {}
 var tahap_dialog: String = "salam"
 var topik_aktif: Dictionary = {}
 var tween_topik: Tween
+var tween_karakter: Tween
+var tween_detektif: Tween
+var tween_dialog: Tween
+var _switch_token: int = 0
+var _detektif_left: float = 0.0
+var _detektif_right: float = 0.0
+var _tersangka_left: float = 0.0
+var _tersangka_right: float = 0.0
+var _badge_left: float = 0.0
+var _badge_right: float = 0.0
 
 func _ready() -> void:
 	super._ready()
 	AudioManager.play_music("tension")
+	_detektif_left = potret_detektif.offset_left
+	_detektif_right = potret_detektif.offset_right
+	_tersangka_left = potret_tersangka.offset_left
+	_tersangka_right = potret_tersangka.offset_right
+	_badge_left = badge_tersangka.offset_left
+	_badge_right = badge_tersangka.offset_right
 	panel_aksi.visible = false
+	potret_tersangka.visible = false
+	badge_tersangka.visible = false
 	_bangun_tab_tersangka()
 	btn_lanjut.pressed.connect(_lanjut_dialog)
 	AudioManager.set_button_sound(btn_lanjut, "menu_button")
+	_animasi_detektif_masuk()
 	var tersangka: Array = GameManager.kasus_data.get("tersangka", [])
 	var id_default := "budi"
 	if not tersangka.is_empty() and tersangka[0] is Dictionary:
@@ -34,7 +55,7 @@ func _ready() -> void:
 	)
 	if _cari_tersangka(terakhir).is_empty():
 		terakhir = id_default
-	_pilih_tersangka(terakhir)
+	_pilih_tersangka(terakhir, false)
 
 func _bangun_tab_tersangka() -> void:
 	bersihkan_anak(bar_tersangka)
@@ -157,16 +178,25 @@ func _topik_tersedia(topik: Dictionary) -> bool:
 	topik_terbuka[kunci] = true
 	return true
 
-func _pilih_tersangka(id_t: String) -> void:
+func _pilih_tersangka(id_t: String, animasi_keluar: bool = true) -> void:
+	if animasi_keluar and id_t == id_aktif and _switch_token > 0:
+		return
+	_switch_token += 1
+	var token := _switch_token
 	id_aktif = id_t
 	GameManager.tersangka_interogasi_terakhir[str(GameManager.level_aktif)] = id_t
 	GameManager.simpan()
-	_hilangkan_panel_topik()
 	for key in tombol_tab:
 		var k: String = str(key)
 		var btn: Button = tombol_tab[k]
 		btn.modulate = Color(0.25, 0.9, 0.8) if k == id_aktif else Color(0.85, 0.85, 0.85)
 
+	if animasi_keluar:
+		await _animasi_karakter_keluar(token)
+		if token != _switch_token or not is_inside_tree():
+			return
+
+	_hilangkan_panel_topik()
 	var data: Dictionary = _cari_tersangka(id_aktif)
 	var nama_t: String = str(data.get("nama", id_aktif))
 	var peran_t: String = str(data.get("peran", ""))
@@ -195,6 +225,110 @@ func _pilih_tersangka(id_t: String) -> void:
 	if _semua_topik_sudah_ditanyakan(id_aktif):
 		GameManager.tandai_tersangka_diwawancarai(id_aktif)
 		_tampilkan_catatan_tersangka(id_aktif)
+	else:
+		_fokus_pembicara(false)
+	_animasi_karakter_masuk()
+
+func _geser_detektif(delta_x: float) -> void:
+	potret_detektif.offset_left = _detektif_left + delta_x
+	potret_detektif.offset_right = _detektif_right + delta_x
+
+func _geser_tersangka(delta_x: float) -> void:
+	potret_tersangka.offset_left = _tersangka_left + delta_x
+	potret_tersangka.offset_right = _tersangka_right + delta_x
+
+func _geser_badge(delta_x: float) -> void:
+	badge_tersangka.offset_left = _badge_left + delta_x
+	badge_tersangka.offset_right = _badge_right + delta_x
+
+func _animasi_detektif_masuk() -> void:
+	if is_instance_valid(tween_detektif):
+		tween_detektif.kill()
+	_geser_detektif(-36.0)
+	potret_detektif.modulate.a = 0.0
+	potret_detektif.pivot_offset = Vector2(potret_detektif.size.x * 0.5, potret_detektif.size.y)
+	tween_detektif = create_tween().set_parallel(true)
+	tween_detektif.set_trans(Tween.TRANS_CUBIC)
+	tween_detektif.set_ease(Tween.EASE_OUT)
+	tween_detektif.tween_method(_geser_detektif, -36.0, 0.0, 0.22)
+	tween_detektif.tween_property(potret_detektif, "modulate:a", 1.0, 0.20)
+
+func _animasi_karakter_keluar(token: int) -> void:
+	if is_instance_valid(tween_karakter):
+		tween_karakter.kill()
+	var ada_visual := potret_tersangka.visible or badge_tersangka.visible or panel_aksi.visible
+	if not ada_visual:
+		return
+	tween_karakter = create_tween().set_parallel(true)
+	tween_karakter.set_trans(Tween.TRANS_CUBIC)
+	tween_karakter.set_ease(Tween.EASE_IN)
+	if potret_tersangka.visible:
+		var mulai_tersangka := potret_tersangka.offset_left - _tersangka_left
+		tween_karakter.tween_method(_geser_tersangka, mulai_tersangka, 36.0, 0.13)
+		tween_karakter.tween_property(potret_tersangka, "modulate:a", 0.0, 0.13)
+	if badge_tersangka.visible:
+		var mulai_badge := badge_tersangka.offset_left - _badge_left
+		tween_karakter.tween_method(_geser_badge, mulai_badge, 36.0, 0.13)
+		tween_karakter.tween_property(badge_tersangka, "modulate:a", 0.0, 0.13)
+	if panel_aksi.visible:
+		tween_karakter.tween_property(panel_aksi, "modulate:a", 0.0, 0.12)
+	tween_karakter.tween_property(panel_info, "modulate:a", 0.65, 0.12)
+	await tween_karakter.finished
+	if token != _switch_token:
+		return
+
+func _animasi_karakter_masuk() -> void:
+	if is_instance_valid(tween_karakter):
+		tween_karakter.kill()
+	tween_karakter = create_tween().set_parallel(true)
+	tween_karakter.set_trans(Tween.TRANS_CUBIC)
+	tween_karakter.set_ease(Tween.EASE_OUT)
+	if potret_tersangka.visible:
+		potret_tersangka.pivot_offset = Vector2(potret_tersangka.size.x * 0.5, potret_tersangka.size.y)
+		_geser_tersangka(40.0)
+		potret_tersangka.modulate.a = 0.0
+		tween_karakter.tween_method(_geser_tersangka, 40.0, 0.0, 0.20)
+		tween_karakter.tween_property(potret_tersangka, "modulate:a", 1.0, 0.18)
+	if badge_tersangka.visible:
+		_geser_badge(40.0)
+		badge_tersangka.modulate.a = 0.0
+		tween_karakter.tween_method(_geser_badge, 40.0, 0.0, 0.20)
+		tween_karakter.tween_property(badge_tersangka, "modulate:a", 1.0, 0.18)
+	if panel_aksi.visible:
+		panel_aksi.modulate.a = 0.0
+		tween_karakter.tween_property(panel_aksi, "modulate:a", 1.0, 0.18)
+	panel_info.modulate.a = 0.65 if panel_info.modulate.a < 0.99 else 0.0
+	tween_karakter.tween_property(panel_info, "modulate:a", 1.0, 0.16)
+
+func _fokus_pembicara(detektif_bicara: bool, netral: bool = false) -> void:
+	potret_detektif.pivot_offset = Vector2(potret_detektif.size.x * 0.5, potret_detektif.size.y)
+	potret_tersangka.pivot_offset = Vector2(potret_tersangka.size.x * 0.5, potret_tersangka.size.y)
+	var skala_det := Vector2.ONE if netral else (Vector2(1.02, 1.02) if detektif_bicara else Vector2(0.98, 0.98))
+	var skala_ter := Vector2.ONE if netral else (Vector2(0.98, 0.98) if detektif_bicara else Vector2(1.02, 1.02))
+	var warna_det := Color.WHITE if (netral or detektif_bicara) else Color(0.76, 0.76, 0.80, potret_detektif.modulate.a)
+	var warna_ter := Color.WHITE if (netral or not detektif_bicara) else Color(0.76, 0.76, 0.80, potret_tersangka.modulate.a)
+	var tw := create_tween().set_parallel(true)
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(potret_detektif, "scale", skala_det, 0.12)
+	tw.tween_property(potret_detektif, "modulate:r", warna_det.r, 0.12)
+	tw.tween_property(potret_detektif, "modulate:g", warna_det.g, 0.12)
+	tw.tween_property(potret_detektif, "modulate:b", warna_det.b, 0.12)
+	if potret_tersangka.visible:
+		tw.tween_property(potret_tersangka, "scale", skala_ter, 0.12)
+		tw.tween_property(potret_tersangka, "modulate:r", warna_ter.r, 0.12)
+		tw.tween_property(potret_tersangka, "modulate:g", warna_ter.g, 0.12)
+		tw.tween_property(potret_tersangka, "modulate:b", warna_ter.b, 0.12)
+
+func _animasi_dialog(detektif_bicara: bool) -> void:
+	if is_instance_valid(tween_dialog):
+		tween_dialog.kill()
+	label_judul.modulate.a = 0.25
+	label_ket.modulate.a = 0.25
+	tween_dialog = create_tween().set_parallel(true)
+	tween_dialog.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween_dialog.tween_property(label_judul, "modulate:a", 1.0, 0.12)
+	tween_dialog.tween_property(label_ket, "modulate:a", 1.0, 0.12)
+	_fokus_pembicara(detektif_bicara)
 
 func _muat_topik() -> void:
 	bersihkan_anak(daftar_topik)
@@ -233,6 +367,7 @@ func _lanjut_dialog() -> void:
 			label_judul.text = "Detektif"
 			label_ket.text = "Saya ingin memahami apa yang terjadi. Ceritakan saja apa yang Anda ingat."
 			tahap_dialog = "pengantar"
+			_animasi_dialog(true)
 		"pengantar", "jawaban":
 			_buka_panel_topik()
 		"pertanyaan":
@@ -244,17 +379,18 @@ func _buka_panel_topik() -> void:
 	tahap_dialog = "topik"
 	judul_aksi.text = "Topik Interogasi"
 	_muat_topik()
+	_fokus_pembicara(false, true)
 	btn_lanjut.visible = false
 	panel_aksi.visible = true
 	panel_aksi.pivot_offset = panel_aksi.size / 2.0
-	panel_aksi.scale = Vector2(0.88, 0.88)
+	panel_aksi.scale = Vector2(0.92, 0.92)
 	panel_aksi.modulate.a = 0.0
 	if is_instance_valid(tween_topik):
 		tween_topik.kill()
 	tween_topik = create_tween().set_parallel(true)
-	tween_topik.tween_property(panel_aksi, "scale", Vector2.ONE, 0.24) \
+	tween_topik.tween_property(panel_aksi, "scale", Vector2.ONE, 0.16) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween_topik.tween_property(panel_aksi, "modulate:a", 1.0, 0.18)
+	tween_topik.tween_property(panel_aksi, "modulate:a", 1.0, 0.13)
 
 func _hilangkan_panel_topik() -> void:
 	if is_instance_valid(tween_topik):
@@ -279,6 +415,7 @@ func _pilih_topik(topik: Dictionary) -> void:
 		"Pertanyaan untuk topik ini belum tersedia. Silakan pilih topik lain."
 	)
 	tahap_dialog = "pertanyaan"
+	_animasi_dialog(true)
 
 func _tampilkan_jawaban_topik() -> void:
 	if topik_aktif.is_empty():
@@ -293,6 +430,7 @@ func _tampilkan_jawaban_topik() -> void:
 		label_judul.text = "Interogasi"
 		label_ket.text = "Jawaban untuk topik ini belum tersedia. Silakan pilih topik lain."
 		tahap_dialog = "jawaban"
+		_animasi_dialog(false)
 		return
 	var efek: String = str(topik_aktif.get("efek", ""))
 	var p_id: String = str(topik_aktif.get("buka_petunjuk", ""))
@@ -325,6 +463,7 @@ func _tampilkan_jawaban_topik() -> void:
 		tahap_dialog = "jawaban_terakhir"
 	else:
 		tahap_dialog = "jawaban"
+	_animasi_dialog(false)
 
 func _tampilkan_catatan_tersangka(id_t: String) -> void:
 	var data: Dictionary = _cari_tersangka(id_t)

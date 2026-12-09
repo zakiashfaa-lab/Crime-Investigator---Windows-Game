@@ -311,10 +311,12 @@ func _tampilkan_dialog_bukti(_id: String) -> void:
 	label_toast.text = "Detektif: \"Ada yang janggal di sini. Catat dulu sebelum dipindah.\""
 	if is_instance_valid(tween_toast):
 		tween_toast.kill()
-	toast_detektif.modulate.a = 1.0
+	toast_detektif.modulate.a = 0.0
 	tween_toast = create_tween()
-	tween_toast.tween_interval(3.0)
-	tween_toast.tween_property(toast_detektif, "modulate:a", 0.0, 0.6)
+	tween_toast.tween_property(toast_detektif, "modulate:a", 1.0, 0.14) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween_toast.tween_interval(2.8)
+	tween_toast.tween_property(toast_detektif, "modulate:a", 0.0, 0.45)
 
 func _getarkan(target: Control) -> void:
 	if not posisi_asal.has(target):

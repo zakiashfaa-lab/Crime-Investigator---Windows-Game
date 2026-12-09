@@ -49,6 +49,10 @@ var ending_selesai: bool = false
 var bintang: Dictionary = {"1": 0, "2": 0, "3": 0}
 var level_terbuka: Dictionary = {"1": true, "2": false, "3": false}
 
+var _transisi_layer: CanvasLayer = null
+var _transisi_rect: ColorRect = null
+var _sedang_transisi: bool = false
+
 func get_kesulitan() -> String:
 	return str(KESULITAN_PER_LEVEL.get(level_aktif, "easy"))
 
@@ -140,9 +144,9 @@ func ada_lanjutan() -> bool:
 		or int(data.get("bintang_tkp", 0)) > 0 \
 		or bool(data.get("kasus_selesai", false))
 
-func lanjutkan_game() -> void:
+func get_tujuan_lanjutkan() -> String:
 	if not ada_lanjutan():
-		return
+		return ""
 	var tujuan := resume_scene
 	if tujuan.is_empty() or not ResourceLoader.exists(tujuan):
 		tujuan = "res://scenes/hub.tscn"
@@ -151,7 +155,19 @@ func lanjutkan_game() -> void:
 		tujuan = "res://scenes/ending.tscn"
 		resume_scene = tujuan
 		simpan()
+	return tujuan
+
+func lanjutkan_game() -> void:
+	var tujuan := get_tujuan_lanjutkan()
+	if tujuan.is_empty():
+		return
 	get_tree().change_scene_to_file(tujuan)
+
+func lanjutkan_game_halus() -> void:
+	var tujuan := get_tujuan_lanjutkan()
+	if tujuan.is_empty():
+		return
+	pindah_scene_halus(tujuan)
 
 func set_resume_scene(path: String) -> void:
 	if path.is_empty():
@@ -161,7 +177,54 @@ func set_resume_scene(path: String) -> void:
 
 func kembali_ke_menu_utama() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/ui/title_screen.tscn")
+	pindah_scene_halus("res://scenes/ui/title_screen.tscn", 0.4, 0.35)
+
+func _siapkan_transisi_overlay() -> void:
+	if is_instance_valid(_transisi_layer):
+		return
+	_transisi_layer = CanvasLayer.new()
+	_transisi_layer.layer = 128
+	_transisi_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_transisi_layer)
+
+	_transisi_rect = ColorRect.new()
+	_transisi_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_transisi_rect.color = Color(0, 0, 0, 1)
+	_transisi_rect.modulate.a = 0.0
+	_transisi_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_transisi_rect.visible = false
+	_transisi_layer.add_child(_transisi_rect)
+
+func pindah_scene_halus(tujuan: String, durasi_keluar: float = 0.55, durasi_masuk: float = 0.45) -> void:
+	if _sedang_transisi or tujuan.is_empty():
+		return
+	_sedang_transisi = true
+	_siapkan_transisi_overlay()
+	_transisi_rect.visible = true
+	_transisi_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+	_transisi_rect.modulate.a = 0.0
+
+	var tw_out := create_tween()
+	tw_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw_out.set_trans(Tween.TRANS_CUBIC)
+	tw_out.set_ease(Tween.EASE_IN_OUT)
+	tw_out.tween_property(_transisi_rect, "modulate:a", 1.0, durasi_keluar)
+	await tw_out.finished
+
+	get_tree().paused = false
+	get_tree().change_scene_to_file(tujuan)
+	await get_tree().process_frame
+
+	var tw_in := create_tween()
+	tw_in.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw_in.set_trans(Tween.TRANS_SINE)
+	tw_in.set_ease(Tween.EASE_OUT)
+	tw_in.tween_property(_transisi_rect, "modulate:a", 0.0, durasi_masuk)
+	await tw_in.finished
+
+	_transisi_rect.visible = false
+	_transisi_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sedang_transisi = false
 
 func terapkan_audio() -> void:
 	var bus := AudioServer.get_bus_index("Master")

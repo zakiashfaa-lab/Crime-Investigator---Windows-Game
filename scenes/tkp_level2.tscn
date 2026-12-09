@@ -32,36 +32,35 @@ expand_mode = 1
 [node name="Bukti" type="Node2D" parent="." unique_id=988646302]
 
 [node name="ObjekBukti" parent="Bukti" unique_id=1055901267 instance=ExtResource("1_qil1d")]
-position = Vector2(569, 478)
+position = Vector2(360, 450)
 id = "mayat_apartemen"
 nama = "Tubuh Maya"
 ukuran = Vector2(530, 270)
 hitbox_polygon = PackedVector2Array(174, 6, 192, 5, 205, 11, 211, 18, 209, 25, 200, 31, 190, 35, 220, 31, 260, 25, 310, 30, 355, 32, 382, 27, 395, 22, 404, 12, 411, 9, 421, 12, 424, 17, 437, 18, 439, 23, 425, 26, 435, 29, 430, 35, 419, 32, 403, 40, 384, 44, 360, 48, 330, 52, 302, 54, 285, 50, 268, 46, 258, 43, 286, 73, 330, 95, 380, 120, 430, 146, 470, 164, 499, 175, 518, 181, 523, 186, 517, 193, 495, 202, 473, 208, 455, 205, 430, 194, 400, 183, 360, 165, 325, 150, 300, 138, 290, 130, 297, 145, 305, 176, 322, 224, 344, 244, 355, 250, 359, 255, 351, 260, 324, 264, 292, 264, 270, 261, 254, 255, 249, 248, 256, 239, 274, 224, 266, 210, 248, 181, 223, 145, 200, 115, 187, 90, 173, 76, 160, 70, 145, 69, 132, 66, 118, 67, 102, 70, 80, 71, 58, 73, 38, 74, 20, 75, 9, 73, 0, 70, -2, 64, 1, 58, 9, 54, 19, 54, 29, 58, 29, 62, 19, 65, 40, 63, 65, 61, 90, 60, 112, 58, 130, 54, 145, 47, 158, 38, 165, 30, 166, 24, 160, 18, 159, 13, 164, 8)
 
 [node name="ObjekBukti2" parent="Bukti" unique_id=1011484059 instance=ExtResource("1_qil1d")]
-position = Vector2(744, 252)
+position = Vector2(744, 267)
 id = "gelas_kopi"
 nama = "Secangkir Kopi"
 ukuran = Vector2(85, 65)
 
 [node name="ObjekBukti3" parent="Bukti" unique_id=763654677 instance=ExtResource("1_qil1d")]
-position = Vector2(882.99994, 356.00003)
-scale = Vector2(4.25428, 2.1022892)
+position = Vector2(900, 390)
 id = "pecahan_kaca"
 nama = "Pecahan Kaca Dekat Kursi"
-ukuran = Vector2(255, 145)
+ukuran = Vector2(300, 155)
 
 [node name="ObjekBukti4" parent="Bukti" unique_id=1686167183 instance=ExtResource("1_qil1d")]
-position = Vector2(370, 216)
+position = Vector2(380, 245)
 id = "ponsel"
 nama = "Ponsel"
-ukuran = Vector2(75, 45)
+ukuran = Vector2(60, 35)
 
 [node name="ObjekBukti5" parent="Bukti" unique_id=1374559297 instance=ExtResource("1_qil1d")]
-position = Vector2(1105, 534)
+position = Vector2(1092, 545)
 id = "kunci_duplikat"
 nama = "Kunci"
-ukuran = Vector2(80, 48)
+ukuran = Vector2(85, 55)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=705480645]
 

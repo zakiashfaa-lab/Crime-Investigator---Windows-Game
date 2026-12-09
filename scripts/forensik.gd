@@ -6,6 +6,7 @@ extends "res://scripts/ruang_lokasi.gd"
 @onready var label_ket: Label = $PanelInfo/Margin/VBox/Keterangan
 
 var analisis_berjalan: Dictionary = {}
+var _tween_dialog: Tween
 
 func _ready() -> void:
 	super._ready()
@@ -80,6 +81,7 @@ func _periksa_bukti(id_bukti: String) -> void:
 		_muat_daftar_bukti()
 		label_judul.text = "Analisis Dimulai"
 		label_ket.text = "dr. Sari mulai menganalisis %s. Hasil tersedia dalam 3 detik." % nama_bukti
+		_animasi_teks_dialog()
 		await get_tree().create_timer(3.0).timeout
 		if not is_instance_valid(self) or not is_inside_tree():
 			return
@@ -97,7 +99,18 @@ func _periksa_bukti(id_bukti: String) -> void:
 	var p_teks: String = str(data.get("petunjuk_teks", ""))
 	label_judul.text = "Hasil Analisis — %s" % nama_b
 	label_ket.text = "%s\n\n[Catatan] %s" % [hasil_b, p_teks]
+	_animasi_teks_dialog()
 	_muat_daftar_bukti()
+
+func _animasi_teks_dialog() -> void:
+	if is_instance_valid(_tween_dialog):
+		_tween_dialog.kill()
+	label_judul.modulate.a = 0.25
+	label_ket.modulate.a = 0.25
+	_tween_dialog = create_tween().set_parallel(true)
+	_tween_dialog.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween_dialog.tween_property(label_judul, "modulate:a", 1.0, 0.13)
+	_tween_dialog.tween_property(label_ket, "modulate:a", 1.0, 0.13)
 
 func _perbarui_timer_analisis() -> void:
 	if analisis_berjalan.is_empty():

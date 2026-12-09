@@ -24,6 +24,10 @@ var baris_pembuka: Array = []
 var label_dialog_stage: Label
 var panel_dialog_stage: PanelContainer
 var label_nama_stage: Label
+var _tween_pintu: Dictionary = {}
+var _tween_tombol: Dictionary = {}
+var _tween_dialog_stage: Tween
+var _sedang_pindah: bool = false
 
 func _ready() -> void:
 	get_tree().paused = false
@@ -44,10 +48,14 @@ func _ready() -> void:
 	AudioManager.set_button_sound(btn_suara, "menu_button")
 	AudioManager.set_button_sound(btn_menu_utama, "menu_button")
 	AudioManager.set_button_sound(btn_reset_kasus, "menu_button")
+	_pasang_hover_tombol(btn_suara)
+	_pasang_hover_tombol(btn_menu_utama)
+	_pasang_hover_tombol(btn_reset_kasus)
 	_perbarui_tampilan()
 	if not GameManager.pembuka_selesai:
 		_mulai_pembuka()
-	_tampilkan_dialog_stage()
+	_tampilkan_dialog_stage(false)
+	_animasi_masuk_hub()
 
 func _hubungkan_lokasi() -> void:
 	var peta_tombol := {
@@ -65,17 +73,25 @@ func _hubungkan_lokasi() -> void:
 			var btn: Button = item
 			AudioManager.set_button_sound(btn, "menu_button")
 			btn.pressed.connect(_buka_lokasi.bind(path))
+			if btn.get_parent().name == "HBox":
+				_pasang_hover_tombol(btn)
 
 func _buka_lokasi(scene_path: String) -> void:
-	get_tree().change_scene_to_file(scene_path)
+	if _sedang_pindah:
+		return
+	_sedang_pindah = true
+	GameManager.pindah_scene_halus(scene_path, 0.26, 0.24)
 
 func _on_suara_pressed() -> void:
 	GameManager.set_audio(GameManager.volume_linear, not GameManager.muted)
 	_perbarui_tampilan()
 
 func _on_reset_kasus() -> void:
+	if _sedang_pindah:
+		return
+	_sedang_pindah = true
 	GameManager.reset_kasus()
-	get_tree().change_scene_to_file("res://scenes/polisi.tscn")
+	GameManager.pindah_scene_halus("res://scenes/polisi.tscn", 0.26, 0.24)
 
 func _mulai_pembuka() -> void:
 	baris_pembuka = GameManager.kasus_data.get("pembuka", [])
@@ -130,6 +146,7 @@ func _siapkan_hitbox_pintu() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.visible = false
+		label.modulate.a = 0.0
 		label.add_theme_font_size_override("font_size", 14)
 		label.add_theme_color_override("font_color", Color(0.9098, 0.8627, 0.7843))
 		label.add_theme_color_override("font_outline_color", Color(0.05, 0.07, 0.08))
@@ -152,16 +169,61 @@ func _style_pintu(hover: bool) -> StyleBoxFlat:
 
 func _on_pintu_enter(pintu: Button, label: Label) -> void:
 	pintu.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	pintu.modulate.a = 1.0
 	label.visible = true
-	var tw := create_tween()
-	tw.tween_property(pintu, "modulate:a", 1.0, 0.12)
+	if _tween_pintu.has(pintu) and is_instance_valid(_tween_pintu[pintu]):
+		_tween_pintu[pintu].kill()
+	var tw := create_tween().set_parallel(true)
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween_pintu[pintu] = tw
+	tw.tween_property(pintu, "modulate:a", 1.0, 0.14)
+	tw.tween_property(label, "modulate:a", 1.0, 0.14)
 
 func _on_pintu_exit(pintu: Button, label: Label) -> void:
 	pintu.mouse_default_cursor_shape = Control.CURSOR_ARROW
-	var tw := create_tween()
-	tw.tween_property(pintu, "modulate:a", 0.0, 0.15)
-	tw.tween_callback(label.set_visible.bind(false))
+	if _tween_pintu.has(pintu) and is_instance_valid(_tween_pintu[pintu]):
+		_tween_pintu[pintu].kill()
+	var tw := create_tween().set_parallel(true)
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_tween_pintu[pintu] = tw
+	tw.tween_property(pintu, "modulate:a", 0.0, 0.14)
+	tw.tween_property(label, "modulate:a", 0.0, 0.14)
+	tw.chain().tween_callback(func() -> void:
+		if is_instance_valid(label) and pintu.modulate.a <= 0.05:
+			label.visible = false
+	)
+
+func _pasang_hover_tombol(btn: Button) -> void:
+	btn.mouse_entered.connect(func() -> void:
+		if btn.disabled:
+			return
+		_animasi_hover_kontrol(btn, Vector2(1.04, 1.04), Color(1.08, 1.08, 1.08, 1.0))
+	)
+	btn.mouse_exited.connect(func() -> void:
+		_animasi_hover_kontrol(btn, Vector2.ONE, Color.WHITE)
+	)
+
+func _animasi_hover_kontrol(target: Control, skala: Vector2, warna: Color) -> void:
+	target.pivot_offset = target.size * 0.5
+	if _tween_tombol.has(target) and is_instance_valid(_tween_tombol[target]):
+		_tween_tombol[target].kill()
+	var tw := create_tween().set_parallel(true)
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween_tombol[target] = tw
+	tw.tween_property(target, "scale", skala, 0.11)
+	tw.tween_property(target, "modulate", warna, 0.11)
+
+func _animasi_masuk_hub() -> void:
+	if is_instance_valid(potret_detektif):
+		potret_detektif.pivot_offset = Vector2(potret_detektif.size.x * 0.5, potret_detektif.size.y)
+		potret_detektif.modulate.a = 0.0
+		var tw_det := create_tween()
+		tw_det.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw_det.tween_property(potret_detektif, "modulate:a", 1.0, 0.22)
+	if is_instance_valid(panel_dialog_stage):
+		panel_dialog_stage.modulate.a = 0.0
+		var tw_dlg := create_tween()
+		tw_dlg.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw_dlg.tween_property(panel_dialog_stage, "modulate:a", 1.0, 0.20)
 
 func _bangun_dialog_stage() -> void:
 	panel_dialog_stage = PanelContainer.new()
@@ -203,9 +265,9 @@ func _bangun_dialog_stage() -> void:
 
 func _on_detektif_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		_tampilkan_dialog_stage()
+		_tampilkan_dialog_stage(true)
 
-func _tampilkan_dialog_stage() -> void:
+func _tampilkan_dialog_stage(dengan_animasi: bool = false) -> void:
 	if not is_instance_valid(label_dialog_stage):
 		return
 	if bool(GameManager.bintang_habis_per_level.get(str(GameManager.level_aktif), false)):
@@ -233,6 +295,16 @@ func _tampilkan_dialog_stage() -> void:
 		_:
 			kalimat = "Korban ditemukan pagi ini di %s. Mulai dari TKP. Jangan lewatkan apa pun, semua bukti bisa berarti." % lokasi
 	label_dialog_stage.text = kalimat
+	if dengan_animasi and is_instance_valid(panel_dialog_stage):
+		if is_instance_valid(_tween_dialog_stage):
+			_tween_dialog_stage.kill()
+		panel_dialog_stage.modulate.a = 0.45
+		potret_detektif.pivot_offset = Vector2(potret_detektif.size.x * 0.5, potret_detektif.size.y)
+		_tween_dialog_stage = create_tween().set_parallel(true)
+		_tween_dialog_stage.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		_tween_dialog_stage.tween_property(panel_dialog_stage, "modulate:a", 1.0, 0.14)
+		_tween_dialog_stage.tween_property(potret_detektif, "scale", Vector2(1.03, 1.03), 0.08)
+		_tween_dialog_stage.chain().tween_property(potret_detektif, "scale", Vector2.ONE, 0.10)
 
 func _perbarui_tampilan() -> void:
 	var level: int = GameManager.level_aktif

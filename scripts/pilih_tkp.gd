@@ -5,6 +5,9 @@ const TKP_LIST_PATH := "res://data/tkp_list.json"
 @onready var grid_tkp: GridContainer = $Konten/GridTKP
 @onready var btn_kembali: Button = $Header/Margin/HBox/BtnKembali
 
+var _tween_kartu: Dictionary = {}
+var _sedang_pindah: bool = false
+
 func _ready() -> void:
 	get_tree().paused = false
 	GameManager.set_resume_scene("res://scenes/pilih_tkp.tscn")
@@ -14,13 +17,18 @@ func _ready() -> void:
 	_muat_kartu()
 
 func _muat_kartu() -> void:
+	_tween_kartu.clear()
 	for anak in grid_tkp.get_children():
 		anak.queue_free()
 
 	var daftar: Array = _baca_tkp_list()
+	var indeks: int = 0
 	for item in daftar:
 		if item is Dictionary:
-			grid_tkp.add_child(_buat_kartu(item))
+			var kartu := _buat_kartu(item)
+			grid_tkp.add_child(kartu)
+			_animasi_masuk_kartu(kartu, indeks)
+			indeks += 1
 
 func _baca_tkp_list() -> Array:
 	if not FileAccess.file_exists(TKP_LIST_PATH):
@@ -116,14 +124,54 @@ func _buat_kartu(data: Dictionary) -> PanelContainer:
 	if terbuka:
 		AudioManager.register_button(btn, "menu_button")
 		btn.pressed.connect(_pilih_tkp.bind(level, scene_path, hasil_penyelidikan))
+		_pasang_hover_kartu(kartu, btn)
 	vbox.add_child(btn)
 
 	return kartu
 
+func _animasi_masuk_kartu(kartu: PanelContainer, indeks: int) -> void:
+	kartu.pivot_offset = kartu.custom_minimum_size * 0.5
+	kartu.modulate.a = 0.0
+	kartu.scale = Vector2(0.94, 0.94)
+	var tw := create_tween()
+	if indeks > 0:
+		tw.tween_interval(indeks * 0.05)
+	tw.set_parallel(true)
+	tw.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(kartu, "modulate:a", 1.0, 0.20)
+	tw.tween_property(kartu, "scale", Vector2.ONE, 0.22)
+
+func _pasang_hover_kartu(kartu: PanelContainer, btn: Button) -> void:
+	var on_enter := func() -> void:
+		if _sedang_pindah:
+			return
+		_animasi_hover_kartu(kartu, Vector2(1.03, 1.03), Color(1.07, 1.07, 1.07, 1.0))
+	var on_exit := func() -> void:
+		if kartu.get_global_rect().has_point(get_viewport().get_mouse_position()):
+			return
+		_animasi_hover_kartu(kartu, Vector2.ONE, Color.WHITE)
+	kartu.mouse_entered.connect(on_enter)
+	kartu.mouse_exited.connect(on_exit)
+	btn.mouse_entered.connect(on_enter)
+	btn.mouse_exited.connect(on_exit)
+
+func _animasi_hover_kartu(kartu: PanelContainer, skala: Vector2, warna: Color) -> void:
+	kartu.pivot_offset = kartu.size * 0.5
+	if _tween_kartu.has(kartu) and is_instance_valid(_tween_kartu[kartu]):
+		_tween_kartu[kartu].kill()
+	var tw := create_tween().set_parallel(true)
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween_kartu[kartu] = tw
+	tw.tween_property(kartu, "scale", skala, 0.11)
+	tw.tween_property(kartu, "modulate", warna, 0.11)
+
 func _pilih_tkp(level: int, scene_path: String, hasil_penyelidikan: bool) -> void:
+	if _sedang_pindah:
+		return
+	_sedang_pindah = true
 	if hasil_penyelidikan:
 		GameManager.mode_hasil_penyelidikan = true
-		get_tree().change_scene_to_file(scene_path)
+		GameManager.pindah_scene_halus(scene_path, 0.25, 0.23)
 		return
 	GameManager.mode_hasil_penyelidikan = false
 	var perlu_briefing := not GameManager.pembuka_selesai or level != GameManager.level_aktif
@@ -141,10 +189,13 @@ func _pilih_tkp(level: int, scene_path: String, hasil_penyelidikan: bool) -> voi
 	if perlu_briefing:
 		var scene_polisi := "res://scenes/polisi.tscn"
 		GameManager.set_resume_scene(scene_polisi)
-		get_tree().change_scene_to_file(scene_polisi)
+		GameManager.pindah_scene_halus(scene_polisi, 0.25, 0.23)
 		return
 	GameManager.set_resume_scene(scene_path)
-	get_tree().change_scene_to_file(scene_path)
+	GameManager.pindah_scene_halus(scene_path, 0.25, 0.23)
 
 func _on_kembali() -> void:
-	get_tree().change_scene_to_file("res://scenes/hub.tscn")
+	if _sedang_pindah:
+		return
+	_sedang_pindah = true
+	GameManager.pindah_scene_halus("res://scenes/hub.tscn", 0.25, 0.23)

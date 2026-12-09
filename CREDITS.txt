@@ -14,7 +14,11 @@ assets/characters/forensik_default.png | Canva AI + web background remover | 202
 assets/characters/budi_default.png     | Canva AI + web background remover | 2026-12-03 | Dibuat AI, latar dihapus dengan tool web. Cek aturan komersial.
 assets/characters/dimas.png            | Ditambahkan user | 2026-12-05 | Potret tersangka Dimas. Pastikan sumber & lisensi sebelum rilis.
 assets/characters/lestari.png          | Ditambahkan user | 2026-12-05 | Potret tersangka Lestari. Pastikan sumber & lisensi sebelum rilis.
-assets/backgrounds/main_screen.png     | Canva AI      | 2026-12-05 | Latar Title Screen. Cek aturan penggunaan komersial Canva sebelum rilis.
+assets/backgrounds/main_screen.png     | Canva AI      | 2026-12-05 | Latar Title Screen cadangan. Cek aturan penggunaan komersial Canva sebelum rilis.
+assets/ui/splash_screen.png            | Ditambahkan user | 2026-12-09 | Latar Splash Screen opening. Pastikan sumber & lisensi sebelum rilis.
+assets/ui/loading_screen.png           | Ditambahkan user | 2026-12-09 | Latar Loading Screen opening. Pastikan sumber & lisensi sebelum rilis.
+assets/ui/title_screen.png             | Ditambahkan user | 2026-12-09 | Latar Title Screen (Tekan untuk Lanjut). Pastikan sumber & lisensi sebelum rilis.
+assets/ui/main_menu.png                | Ditambahkan user | 2026-12-09 | Latar Main Menu utama. Pastikan sumber & lisensi sebelum rilis.
 assets/backgrounds/apartemen.png       | Ditambahkan user | 2026-12-05 | Latar TKP Apartemen Level 2. Pastikan sumber & lisensi sebelum rilis.
 assets/ui/cards/apartemen_tkp.png      | Berasal dari aset apartemen | 2026-12-05 | Thumbnail kartu Level 2.
 assets/audio/music/lobby_dr_sinister.ogg | Kevin MacLeod (incompetech.com) | 2026-12-05 | "The Island of Dr. Sinister" oleh Kevin MacLeod (incompetech.com). Lisensi CC BY 4.0 (creativecommons.org/licenses/by/4.0/).
